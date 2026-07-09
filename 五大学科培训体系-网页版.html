@@ -1,0 +1,4500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平安代理人「五大学科」培训体系 · 完整设计方案（V3 确认版）</title>
+<style>
+:root {
+  --primary: #c2410c;
+  --primary-light: #ea580c;
+  --accent: #f97316;
+  --bg: #fffaf5;
+  --card-bg: #ffffff;
+  --text: #222;
+  --text-light: #555;
+  --border: #fed7aa;
+  --code-bg: #fef3e7;
+  --tip-bg: #fff7ed;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px; line-height: 1.8; color: var(--text); background: var(--bg);
+}
+.page-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white; padding: 20px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.page-header h1 { font-size: 22px; font-weight: 700; }
+.page-header .sub { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+.tab-bar {
+  background: var(--card-bg); border-bottom: 1px solid var(--border);
+  display: flex; overflow-x: auto; padding: 0 24px;
+  position: sticky; top: 0; z-index: 50;
+}
+.tab-bar button {
+  background: none; border: none; border-bottom: 3px solid transparent;
+  padding: 14px 18px; font-size: 14px; cursor: pointer; color: var(--text-light);
+  white-space: nowrap; font-family: inherit; transition: all 0.2s;
+}
+.tab-bar button:hover { color: var(--primary); background: #fff7ed; }
+.tab-bar button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.tab-panel { min-height: calc(100vh - 140px); max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.doc-content { padding: 32px 40px; background: var(--card-bg); min-height: 100vh; }
+.doc-content h1, .doc-content h2, .doc-content h3 { scroll-margin-top: 70px; }
+.doc-content h1 { font-size: 26px; color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin: 28px 0 18px; font-weight: 700; }
+.doc-content h2 { font-size: 21px; color: var(--primary-light); border-bottom: 2px solid #fdba74; padding-bottom: 7px; margin: 24px 0 14px; font-weight: 600; }
+.doc-content h3 { font-size: 17px; color: var(--accent); margin: 20px 0 10px; font-weight: 600; }
+.doc-content p { margin: 10px 0; text-align: justify; }
+.doc-content blockquote { border-left: 4px solid var(--primary); background: var(--tip-bg); padding: 10px 16px; margin: 12px 0; color: var(--text-light); border-radius: 0 8px 8px 0; }
+.doc-content blockquote p { margin: 4px 0; }
+.doc-content table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border-radius: 8px; overflow: hidden; }
+.doc-content thead { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+.doc-content th { color: white; padding: 10px 12px; text-align: left; font-weight: 600; border: none; }
+.doc-content td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.doc-content tr:nth-child(even) { background: #fff7ed; }
+.doc-content tr:hover { background: #ffedd5; }
+.doc-content code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: "SF Mono", "Courier New", monospace; color: #b45309; }
+.doc-content pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+.doc-content pre code { background: none; padding: 0; color: var(--text); }
+.doc-content ul, .doc-content ol { margin: 6px 0; padding-left: 22px; }
+.doc-content li { margin: 3px 0; }
+.doc-content hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.doc-content strong { color: var(--primary-light); }
+html { scroll-behavior: smooth; }
+.toc { background: linear-gradient(to right, #fff7ed, transparent); border-left: 4px solid var(--primary-light); border-radius: 0 10px 10px 0; padding: 14px 20px 14px 26px; margin: 20px 0 28px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc li { margin: 4px 0; }
+.toc li a { color: var(--accent); text-decoration: none; font-size: 14px; }
+.toc li a:hover { color: var(--primary); text-decoration: underline; }
+.toc .toc-l3 a { font-size: 13px; color: var(--text-light); }
+.back-to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 100;
+  background: var(--primary); color: #fff; border: none; border-radius: 24px;
+  padding: 10px 18px; font-size: 13px; cursor: pointer; font-family: inherit;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.22); display: none;
+  transition: background 0.2s, transform 0.1s;
+}
+.back-to-top:hover { background: var(--primary-light); }
+.back-to-top:active { transform: translateY(1px); }
+.summary-meta { background: var(--tip-bg); border-left: 4px solid var(--primary); padding: 12px 18px; border-radius: 0 8px 8px 0; margin: 4px 0 20px; color: var(--text-light); font-size: 14px; }
+.summary-meta b { color: var(--primary); font-size: 16px; }
+.table-scroll { max-height: 78vh; overflow: auto; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.table-scroll table { margin: 0; border-radius: 0; box-shadow: none; font-size: 12.5px; }
+.table-scroll thead th { position: sticky; top: 0; z-index: 2; }
+.apx-filter { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:14px 0 18px; padding:12px 14px; background:linear-gradient(90deg,#fff7f0,#fff); border:1px solid var(--border, #eee); border-radius:10px; }
+.apx-filter label { font-size:13px; color:var(--text, #333); display:inline-flex; align-items:center; gap:6px; }
+.apx-filter select, .apx-filter input { font:inherit; font-size:13px; padding:6px 9px; border:1px solid #ffd0ad; border-radius:8px; background:#fff; color:#333; min-width:120px; }
+.apx-filter input { min-width:200px; }
+.apx-filter select:focus, .apx-filter input:focus { outline:none; border-color:var(--primary, #FF6600); box-shadow:0 0 0 3px rgba(255,102,0,.15); }
+.apx-filter button { font:inherit; font-size:13px; padding:6px 14px; border:1px solid var(--primary, #FF6600); background:var(--primary, #FF6600); color:#fff; border-radius:8px; cursor:pointer; }
+.apx-filter button:hover { opacity:.9; }
+.apx-count { margin-left:auto; font-size:12.5px; color:#a05a16; font-weight:600; white-space:nowrap; }
+@media (max-width: 900px) {
+  .page-header h1 { font-size: 18px; }
+  .tab-bar { padding: 0 12px; }
+  .tab-bar button { padding: 12px 14px; font-size: 13px; }
+  .doc-content { padding: 20px 16px; }
+}
+</style>
+</head>
+<body>
+<header class="page-header"><div><h1>平安代理人「五大学科」培训体系 · 完整设计方案（V3 确认版）</h1><div class="sub">义务教育化包装 · 五大学科 × 四阶段螺旋进阶 · 整体方案 + A–E 基准单元设计 + 单元汇总 · 更新于 2026-07-09</div></div></header>
+<nav class="tab-bar"><button class="active" onclick="switchTab(this,'overview')">📋 整体方案</button><button onclick="switchTab(this,'a')">📖 A·语文（识人）</button><button onclick="switchTab(this,'b')">🔢 B·数学（保障）</button><button onclick="switchTab(this,'c')">🧲 C·物理（方案）</button><button onclick="switchTab(this,'d')">⚗️ D·化学（经营）</button><button onclick="switchTab(this,'e')">🧰 E·道法（素养）</button><button onclick="switchTab(this,'summary')">📊 单元汇总</button></nav>
+<div id="tab-overview" class="tab-panel" style="display:block"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#平安代理人-五大学科-培训体系设计方案">平安代理人「五大学科」培训体系设计方案</a></li><li class="toc-l2"><a href="#一-核心设计原则-已确定要用">一、核心设计原则【已确定要用】</a></li><li class="toc-l3"><a href="#1-1-什么是-义务教育化包装">1.1 什么是"义务教育化包装"</a></li><li class="toc-l3"><a href="#1-2-包装边界">1.2 包装边界</a></li><li class="toc-l3"><a href="#1-3-为什么是-素养本位-而非-知识本位">1.3 为什么是"素养本位"而非"知识本位"</a></li><li class="toc-l2"><a href="#二-五大学科体系">二、五大学科体系</a></li><li class="toc-l3"><a href="#2-0-五大学科及知识点-已确定要用">2.0 五大学科及知识点【已确定要用】</a></li><li class="toc-l2"><a href="#A-客户需求洞察">A · 客户需求洞察</a></li><li class="toc-l2"><a href="#B-保险的意义与功用">B · 保险的意义与功用</a></li><li class="toc-l2"><a href="#C-保险-解决方案">C · 保险+解决方案</a></li><li class="toc-l2"><a href="#D-客户经营">D · 客户经营</a></li><li class="toc-l2"><a href="#E-通用能力">E · 通用能力</a></li><li class="toc-l3"><a href="#2-1-五大学科分层架构图-已确定要用">2.1 五大学科分层架构图【已确定要用】</a></li><li class="toc-l3"><a href="#2-2-教材编写的方法论基础-新增">2.2 教材编写的方法论基础【新增】</a></li><li class="toc-l3"><a href="#2-3-各学科的-为什么是这门课-完整版">2.3 各学科的"为什么是这门课"【完整版】</a></li><li class="toc-l3"><a href="#2-4-五大学科教材编写逻辑总览-新增">2.4 五大学科教材编写逻辑总览【新增】</a></li><li class="toc-l3"><a href="#2-5-下一步工作项-待确认">2.5 下一步工作项【待确认】</a></li></ul></div><h1 id="平安代理人-五大学科-培训体系设计方案">平安代理人「五大学科」培训体系设计方案</h1>
+<hr />
+<h2 id="一-核心设计原则-已确定要用">一、核心设计原则【已确定要用】</h2>
+<h3 id="1-1-什么是-义务教育化包装">1.1 什么是"义务教育化包装"</h3>
+<p>我们借鉴的不是义务教育的具体结构（几年级、几门课），而是<strong>三个底层逻辑</strong>：</p>
+<pre><code>┌─────────────────────────────────────────────┐
+│   ① 课程图谱感：不是零散上课，而是有完整的    │
+│      &quot;学科体系&quot;，各学科既独立又协同           │
+│   ② 螺旋进阶感：内容由浅入深，同一能力点在     │
+│      不同阶段反复出现、逐级深化               │
+│   ③ 成长路径感：代理人有清晰的&quot;我在哪、        │
+│      下一步去哪&quot;的体感，而不是模糊的&quot;多听课&quot;   │
+└─────────────────────────────────────────────┘
+</code></pre>
+<h3 id="1-2-包装边界">1.2 包装边界</h3>
+<p><strong>一句话定位：</strong> 用义务教育的"学科感+进阶感"来包装我们的培训体系，其中科学感是指公司培训教材编写需要有和义务教育教材顶层设计和逻辑，其中进阶感是指公司培训教材编写应遵循"由浅入深、循序渐进"的逻辑，准确匹配不同成长阶段代理人的核心能力需求。</p>
+<h3 id="1-3-为什么是-素养本位-而非-知识本位">1.3 为什么是"素养本位"而非"知识本位"</h3>
+<blockquote>
+<p><strong>主叙事（汇报用）</strong>：国家义务教育教材在 2016–2022 年完成了一场根本性范式转型——从<strong>"知识本位"</strong>（教什么知识）转向<strong>"素养本位"</strong>（培养什么能力）。《2022 义务教育课程方案》明确提出，各门课程必须将党的教育方针细化为学生<strong>核心素养发展要求</strong>——即"正确价值观、必备品格、关键能力"。语文强调文化自信与语言运用，数学强调抽象推理与建模运算，道德与法治强调政治认同与责任意识……每门学科不再以"知识点数量"论成败，而以"能否培养出真实可迁移的能力"论高低。</p>
+<p>我们这次代理人培训体系改革，走的是<strong>完全同一条路</strong>：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>义务教育教材改革</th>
+<th>平安代理人培训体系改革</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>旧范式</strong></td>
+<td>知识本位：教完课本知识点就算完成任务</td>
+<td>知识本位：背完产品、背完话术就算培训完毕</td>
+</tr>
+<tr>
+<td><strong>新范式</strong></td>
+<td>素养本位：培养可迁移的核心素养与关键能力</td>
+<td>素养本位：培养客户洞察力、方案建构力、客户经营力</td>
+</tr>
+<tr>
+<td><strong>核心变化</strong></td>
+<td>从"教教材"到"用教材教"</td>
+<td>从"培训上课"到"赋能行为改变"</td>
+</tr>
+<tr>
+<td><strong>编排逻辑</strong></td>
+<td>螺旋式上升 + 学段衔接</td>
+<td>四阶段洋葱进阶 × 五学科螺旋深化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>所以五大学科不是"重新分五门课上"，而是把原来散落在各处的产品知识、话术技巧、合规要求，按照"核心素养"的逻辑重新组织——让每个知识点都回答一个问题："学了这个，代理人的什么能力会真正变强？"</strong></p>
+</blockquote>
+<hr />
+<h2 id="二-五大学科体系">二、五大学科体系</h2>
+<h3 id="2-0-五大学科及知识点-已确定要用">2.0 五大学科及知识点【已确定要用】</h3>
+<h2 id="A-客户需求洞察">A · 客户需求洞察</h2>
+<ul>
+<li><strong>A1</strong> 中国人的底层基因（家族本位 / 孝道观念 / 面子意识 / 关系思维 / 忧患意识等文化根性）</li>
+<li><strong>A2</strong> 中国人的思维模式（整体思维 / 关系思维 / 面子思维 / 长期主义等决策逻辑）</li>
+<li><strong>A3</strong> 人生不同阶段的困局与挑战（社会中坚 / 奋斗青年 / 而立一族 / 都市白领 / 临退天命 / 慈爱祖辈 / 创业新贵 / 创富一代 / 荣耀高堂）</li>
+</ul>
+<hr />
+<h2 id="B-保险的意义与功用">B · 保险的意义与功用</h2>
+<ul>
+<li><strong>B1</strong> 保险的基本原则</li>
+<li><strong>B2</strong> 寿险主要产品类型及功能（体系及保障需求 / 储备需求 / 养老 / 教育需求 / 传承需求）</li>
+<li><strong>B3</strong> 寿险产品货架全景</li>
+</ul>
+<hr />
+<h2 id="C-保险-解决方案">C · 保险+解决方案</h2>
+<ul>
+<li><strong>C1</strong> 医健养老服务全景（体系解读 / 安有医 / 安有护 / 就医通 / 臻享家医 / 居家 / 御享国医 / 康养 / 私董保健医 / 家办）</li>
+<li><strong>C2</strong> 综合金融产品全景（体系解读 / 财险 / 团险 / 银行 / 证券 / 保险金信托 / 家族信托）</li>
+<li><strong>C3</strong> 产服方案设计（四个百万 / 长储 / 养老守护计划（税优版） / 财富2.0计划 / 旺旺成长 / 双金储备 / 养老守护（升级版） / 少用多传养老 / 时间灵活退休计划 / 金额灵活养老 / 高保额传承计划）</li>
+<li><strong>C4</strong> 专业化销售流程（画图说保险 / 方案呈现结构 / 促成概念 / 方案讲解 / 促成动作 / 家庭结构图 / 识别购买信号 / KYC）</li>
+</ul>
+<hr />
+<h2 id="D-客户经营">D · 客户经营</h2>
+<ul>
+<li><strong>D1</strong> 多渠道开拓新客（缘故 / 私域宣官 / 转介绍 / 综金业务 / 私域获客 / 影响力中心 / 个人IP打造 / 跨行业获客 / 个人品牌打造）</li>
+<li><strong>D2</strong> 客户服务深耕（三节一生 / 保全 / 运营服务 / 差异化服务 / 个性化服务）</li>
+<li><strong>D3</strong> 客户分层经营（档案建立 / 价值评估）</li>
+</ul>
+<hr />
+<h2 id="E-通用能力">E · 通用能力</h2>
+<ul>
+<li><strong>E1</strong> 目标管理（转正 / 达钻 / 持续达钻 / 高绩优 / 行业标杆）</li>
+<li><strong>E2</strong> 标准化展业习惯（基本要求 / 核心习惯固化 / 建立工作体系 / 习惯传承）</li>
+<li><strong>E3</strong> 长期主义与狼性自驱（职业认证 / 抗压能力 / 内在激励 / 长期主义定力）</li>
+<li><strong>E4</strong> AI赋能销售（文案话术 / 销售增效 / 财富规划辅助 / 财富专业内容）</li>
+<li><strong>E5</strong> 合规经营与消费者保护（销售红线 / 销售规范 / 合规冲突化解 / 建立长期品牌）</li>
+</ul>
+<h3 id="2-1-五大学科分层架构图-已确定要用">2.1 五大学科分层架构图【已确定要用】</h3>
+<p>A 到 E 像洋葱一样一层一层的，其中 A 是核心，E 是外皮。四层成长阶段（年内新人 → P1-3 → P4-6 → P7-9）由内向外展开，每个学科在不同阶段的内容深度逐级递增。</p>
+<table>
+<thead>
+<tr>
+<th>学科</th>
+<th>核心认知（完整表述）</th>
+<th>一句话理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A · 客户需求洞察 ≈ 语文课</strong></td>
+<td>读懂中国人的底层基因与思维模式，洞察人生各阶段的困局</td>
+<td>客户的人生就是代理人的"语文课本"，从文化基因读到人生困局</td>
+</tr>
+<tr>
+<td><strong>B · 保险的意义与功用 ≈ 数学课</strong></td>
+<td>保险是解决客户需求的最好工具</td>
+<td>用数字和逻辑说话，保险杠杆是应对风险的最优解</td>
+</tr>
+<tr>
+<td><strong>C · 保险+解决方案 ≈ 物理课</strong></td>
+<td>做方案 → 平安是最好的选择</td>
+<td>因为平安有最完整的"物理常量表"（保险+医养+综金），能在一个系统内完成风险识别→量化→对冲</td>
+</tr>
+<tr>
+<td><strong>D · 客户经营 ≈ 化学课</strong></td>
+<td>客户经营是最好的投资，是行善积德的大爱</td>
+<td>综合三科能力在关系中"反应"，价值守恒地回馈于你</td>
+</tr>
+<tr>
+<td><strong>E · 通用能力 ≈ 道德与法治课</strong></td>
+<td>守底线、修品德、担责任——让专业能力与正确价值观同频</td>
+<td>道法的"价值认同+道德修养+健全人格+法治观念"四大件，决定 A/B/C/D 往哪使、能否长久、会不会翻车</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="2-2-教材编写的方法论基础-新增">2.2 教材编写的方法论基础【新增】</h3>
+<p>我们的五大学科教材编写，严格遵循中国九年义务教育教材编写的三大方法论支柱：</p>
+<h4 id="支柱一-核心素养导向-解决-教什么-的问题">支柱一：核心素养导向（解决"教什么"的问题）</h4>
+<p>《2022 义务教育课程标准》明确要求：<strong>每门课程必须基于核心素养精选内容</strong>，剔除陈旧低价值内容，实现"减负提质"。对应到我们：
+- <strong>每门学科先定义"学科核心素养"</strong>（如 B=数学抽象/建模/运算），再反向筛选该学科应该包含哪些知识点
+- <strong>知识点不以"产品有多少"为边界，而以"能力培养需要什么"为边界</strong>
+- 这就是为什么 A 只有 3 个大模块、B 只有 3 个——不是内容少，而是每一个都锚定了一个核心素养</p>
+<h4 id="支柱二-螺旋式上升-解决-怎么编排-的问题">支柱二：螺旋式上升（解决"怎么编排"的问题）</h4>
+<p>数学教材的"螺旋式上升"逻辑（《2022 数学课标》核心编排原则）：同一重要概念在不同学段反复出现，每次深度递进。对应到我们：
+- 同一知识点（如 B2"寿险主要产品类型及功能"）在<strong>年内新人→P1-3→P4-6→P7-9</strong> 四个阶段反复出现，分别教"保障需求→储备需求→养老/教育需求→传承需求"
+- 每次出现时，认知层级按 Bloom 分类法递进：<strong>记住 → 理解 → 应用 → 分析/评价/创建</strong>
+- 洋葱图的四层结构，本质上就是这个螺旋的可视化呈现</p>
+<h4 id="支柱三-三审三校质控-解决-质量怎么保-的问题">支柱三：三审三校质控（解决"质量怎么保"的问题）</h4>
+<p>参照国家统编教材的"三审三校"+"五审"制度，我们建立<strong>业务关 + 教学关 + 合规关</strong>三道防线：
+- <strong>业务关</strong>：内容准确性、与实际业务的一致性（由业务专家审核）
+- <strong>教学关</strong>：是否符合成人学习规律、是否有清晰的" pain point hook → knowledge delivery → case demo → key takeaways" 微课结构（由培训专家审核）
+- <strong>合规关</strong>：是否存在销售误导风险、是否触碰监管红线（由合规部门审核）
+- 每版教材均有版本记录和修订日志，全程可追溯</p>
+<h3 id="2-3-各学科的-为什么是这门课-完整版">2.3 各学科的"为什么是这门课"【完整版】</h3>
+<p>以下每门学科的论证遵循统一推导链：
+<strong>国家课标素养锚定 → 学科本质映射 → 知识点自然产出 → 四阶段螺旋进阶</strong></p>
+<hr />
+<h4 id="A-语文课-客户需求洞察">A · 语文课 — 客户需求洞察 📖</h4>
+<blockquote>
+<p><strong>学科精神：阅读理解 + 表达沟通</strong>
+<strong>核心认知：</strong> 读懂中国人的底层基因与思维模式，洞察人生各阶段的困局——客户的人生，就是代理人的"语文课本"</p>
+</blockquote>
+<h5 id="①-国家课标素养锚定">① 国家课标素养锚定</h5>
+<p>《2022 义务教育语文课程标准》规定语文学科四大核心素养：<strong>文化自信、语言运用、思维能力、审美创造</strong>。统编语文教材采用<strong>"双线组元"</strong>编写逻辑——每个单元同时围绕"人文主题"（显线，价值观引导）和"语文要素"（隐线，能力训练点）两条线索组织内容。</p>
+<p>我们将这四大素养和双线逻辑"翻译"为代理人工作语言：</p>
+<table>
+<thead>
+<tr>
+<th>国家语文核心素养</th>
+<th>统编教材编写特征</th>
+<th>代理人能力翻译</th>
+<th>落地知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>文化自信</strong></td>
+<td>理解中华文化、认同主流价值观，建立文化认同</td>
+<td>读懂中国人深层文化基因（家族本位/孝道/面子/关系/忧患意识），理解它如何塑造保险认知与风险态度</td>
+<td><strong>→ A1 中国人的底层基因</strong>（文化根性决定决策偏好）</td>
+</tr>
+<tr>
+<td><strong>思维能力</strong></td>
+<td>强调逻辑、批判、辩证思维，从现象看本质</td>
+<td>从中国人的思维特征（整体/关系/面子/长期主义）推断其决策逻辑与行为模式</td>
+<td><strong>→ A2 中国人的思维模式</strong>（思维逻辑决定沟通与成交方式）</td>
+</tr>
+<tr>
+<td><strong>语言运用</strong></td>
+<td>听说读写，强调"理解他人意图+清晰表达己方意见"</td>
+<td>听懂九类人群各自"愁什么、怕什么"，把方案讲到客户心坎上</td>
+<td><strong>→ A3 人生不同阶段的困局与挑战</strong>（读懂各阶段真实困境）</td>
+</tr>
+<tr>
+<td><strong>审美创造</strong></td>
+<td>创造性地表达思想和情感，因人而异地叙事</td>
+<td>为不同人生困局定制差异化沟通叙事，而非套用同一套话术</td>
+<td><strong>→ A3（高阶应用）</strong> 为九类人群设计差异化沟通策略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>双线组元对照</strong>：
+- <strong>人文主题线（显线）</strong> = "中国人的生命叙事"——从底层文化基因，到人生各阶段（奋斗青年→慈爱祖辈）的独特困局
+- <strong>语文要素线（隐线）</strong> = "读人能力训练"——阅读理解（读出文化基因与隐性困局）+ 思维分析（推断决策逻辑）+ 表达沟通（讲清方案价值）</p>
+<h5 id="②-学科特质-代理人能力对应">② 学科特质 → 代理人能力对应</h5>
+<table>
+<thead>
+<tr>
+<th>语文特质（源自统编教材编写逻辑）</th>
+<th>代理人应对能力</th>
+<th>具体表现（与 2.0 知识点对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阅读理解</strong>（读懂文章深层含义，非字面意思）</td>
+<td>读出客户没说出口的文化顾虑与真实困局</td>
+<td>客户说"再看看"，你能读出是面子问题还是家族阻力 → 对应 <strong>A1 底层基因 + A3 人生困局</strong></td>
+</tr>
+<tr>
+<td><strong>作文/口语交际</strong>（把想说的说清楚，适配听众）</td>
+<td>把方案讲进不同人群的心坎</td>
+<td>不用术语堆砌，用客户的人生场景与思维模式沟通 → 对应 <strong>A2 思维模式 + A3 差异化沟通</strong></td>
+</tr>
+<tr>
+<td><strong>基础学科，决定其他学科上限</strong>（语文是所有学科的学习工具）</td>
+<td>需求洞察不准，后面的方案全是错的</td>
+<td>这是第一优先级的能力，A 学不好，B/C/D 全白费</td>
+</tr>
+<tr>
+<td><strong>伴随全程，越学越深</strong>（语文从小学到高中从未间断）</td>
+<td>从新人到销冠，洞察能力永远在进化</td>
+<td>永远不会"毕业"，高客需求的复杂度随客户财富等级指数级增长</td>
+</tr>
+</tbody>
+</table>
+<h5 id="③-四阶段螺旋进阶-洋葱图文字版">③ 四阶段螺旋进阶（洋葱图文字版）</h5>
+<table>
+<thead>
+<tr>
+<th>知识模块</th>
+<th>年内新人（P0）</th>
+<th>P1-3（转正/达钻）</th>
+<th>P4-6（持续达钻/高绩优）</th>
+<th>P7-9（行业标杆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 中国人的底层基因</strong></td>
+<td>知道中国人几个典型文化基因（家族/孝道/面子/忧患）</td>
+<td>能识别不同客户受哪种基因主导（关系导向/风险厌恶等）</td>
+<td>能预判文化基因如何影响客户的风险态度与决策偏好</td>
+<td>能总结提炼"中国人文化基因→保险认知"方法论，赋能团队</td>
+</tr>
+<tr>
+<td><strong>A2 中国人的思维模式</strong></td>
+<td>知道中国人常见的几种思维特征（整体/关系/面子/长期）</td>
+<td>能用思维特征解释客户"为什么这么想、这么决定"</td>
+<td>能基于思维特征设计对应的沟通与成交路径</td>
+<td>能设计完整的客户思维诊断框架，处理复杂决策链</td>
+</tr>
+<tr>
+<td><strong>A3 人生不同阶段的困局与挑战</strong></td>
+<td>读懂 <strong>社会中坚 / 奋斗青年</strong> 两类人群的困局与风险敞口</td>
+<td>读懂 <strong>而立一族 / 都市白领</strong> 的困局，独立完成其需求识别</td>
+<td>读懂 <strong>临退天命 / 慈爱祖辈</strong> 的困局，做代际动态诊断</td>
+<td>读懂 <strong>创业新贵 / 创富一代 / 荣耀高堂</strong> 的困局，创新客户细分模型</td>
+</tr>
+</tbody>
+</table>
+<p><strong>螺旋式上升证据</strong>：
+- A1 在 P0 是"知道基因概念"，在 P7-9 变成"方法论输出"
+- A2 在 P0 是"知道思维特征"，在 P7-9 变成"设计诊断框架"
+- A3 在 P0 是"认识 3 类人"，在 P7-9 变成"创新分类模型"
+- <strong>同一个能力点，四次出现，每次的认知深度不同——这就是数学教材里"分数"概念的螺旋式上升</strong></p>
+<h5 id="④-教材编写推导链小结">④ 教材编写推导链小结</h5>
+<pre><code>《语文课标》四大素养（语言运用/思维能力/文化自信/审美创造）
+    ↓ &quot;翻译&quot;为代理人工作语言
+语文学科的&quot;双线组元&quot;（人文主题线 + 语文要素线）
+    ↓ 映射
+&quot;中国人生命叙事&quot;的人文主题 + &quot;读人说话&quot;的语文要素
+    ↓ 自然产出
+A1(底层基因/文化自信) + A2(思维模式/思维能力) + A3(人生困局/语言运用+审美创造)
+    ↓ 螺旋式编排
+四个成长阶段，每个模块逐级深化（洋葱图四层）
+</code></pre>
+<hr />
+<h4 id="B-数学课-保险意义与功用">B · 数学课 — 保险意义与功用 🔢</h4>
+<blockquote>
+<p><strong>学科精神：逻辑抽象 + 精确计算</strong>
+<strong>核心认知：</strong> 保险是解决客户需求的最好工具</p>
+</blockquote>
+<h5 id="①-国家课标素养锚定_1">① 国家课标素养锚定</h5>
+<p>《2022 义务教育数学课程标准》明确数学学科六大核心素养：<strong>数学抽象、逻辑推理、数学建模、直观想象、数学运算、数据分析</strong>。数学教材的核心编排逻辑是<strong>"螺旋式上升"</strong>——同一重要概念在不同年级反复出现、逐步深化。</p>
+<table>
+<thead>
+<tr>
+<th>国家数学核心素养</th>
+<th>数学教材中的体现</th>
+<th>代理人能力翻译</th>
+<th>落地知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数学抽象</strong></td>
+<td>从具体事物中抽取数学本质（如从"3 个苹果+2 个苹果"抽象出"3+2"）</td>
+<td>把客户"怕生病""怕没钱"等模糊担忧，抽象成可量化的风险缺口</td>
+<td><strong>→ B1 保险基本原则</strong>（风险转移的本质/损失分担原理）</td>
+</tr>
+<tr>
+<td><strong>数学建模</strong></td>
+<td>用数学语言描述现实问题并求解（如建立方程解应用题）</td>
+<td>用数字建立保障模型：保额×保费×期限的三维匹配</td>
+<td><strong>→ B2 寿险主要产品类型及功能</strong>（五大需求模型：保障/储备/养老/教育/传承）</td>
+</tr>
+<tr>
+<td><strong>数学运算</strong></td>
+<td>精确计算，结果唯一确定性</td>
+<td>保额测算、保费计算、杠杆比分析，算错一个数方案就失效</td>
+<td><strong>→ B3 寿险产品货架全景</strong>（全产品线的精确参数与组合计算）</td>
+</tr>
+<tr>
+<td><strong>数据分析</strong></td>
+<td>从数据中提取信息和规律</td>
+<td>用数据说服客户：理赔概率、通胀对保额的侵蚀、复利效应</td>
+<td><strong>贯穿 B1-B3</strong>（每个知识点都有数据支撑维度）</td>
+</tr>
+<tr>
+<td><strong>逻辑推理</strong></td>
+<td>从已知条件出发，一步步推出结论</td>
+<td>方案设计的内在逻辑链条：需求→缺口→产品→保额→保费</td>
+<td><strong>贯穿 B1-B3</strong>（方案必须有逻辑自洽性）</td>
+</tr>
+<tr>
+<td><strong>直观想象</strong></td>
+<td>用图形/图表辅助理解抽象概念</td>
+<td>用图表展示保障缺口、用杠杆图解释保险价值</td>
+<td><strong>贯穿 B1-B3</strong>（可视化呈现方案）</td>
+</tr>
+</tbody>
+</table>
+<h5 id="②-学科特质-代理人能力对应_1">② 学科特质 → 代理人能力对应</h5>
+<table>
+<thead>
+<tr>
+<th>数学特质（源自数学教材编写逻辑）</th>
+<th>代理人应对能力</th>
+<th>具体表现（与 2.0 知识点对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抽象思维</strong>（从具体到公式）</td>
+<td>把客户模糊担忧抽象成可量化风险缺口</td>
+<td>"怕生病"→"需要多少医疗金"、"怕走得早"→"家庭收入替代缺口多少" → 对应 <strong>B1 保险基本原则</strong></td>
+</tr>
+<tr>
+<td><strong>精确计算</strong>（一分不能差）</td>
+<td>保额算错=方案失效，这是硬功夫</td>
+<td>不能靠感觉拍脑袋，每个数字要有依据 → 对应 <strong>B3 产品货架全景</strong></td>
+</tr>
+<tr>
+<td><strong>工具属性</strong>（其他学科的基础工具箱）</td>
+<td>保障认知是做方案的底层工具</td>
+<td>先学好数学才能做好物理实验（C 方案设计依赖 B 的精确计算）</td>
+</tr>
+<tr>
+<td><strong>螺旋式上升</strong>（同一概念反复学，每次更深）</td>
+<td>风险/杠杆/核保在不同阶段反复深化</td>
+<td>同一个 B1"保险原则"，新人是背诵，高绩优是用来判别方案合理性甚至做竞品分析</td>
+</tr>
+</tbody>
+</table>
+<h5 id="③-四阶段螺旋进阶-洋葱图文字版_1">③ 四阶段螺旋进阶（洋葱图文字版）</h5>
+<table>
+<thead>
+<tr>
+<th>知识模块</th>
+<th>年内新人（P0）</th>
+<th>P1-3（转正/达钻）</th>
+<th>P4-6（持续达钻/高绩优）</th>
+<th>P7-9（行业标杆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B1 保险基本原则</strong></td>
+<td>记住三条核心原则，能用 8 句标准应答守住底线</td>
+<td>—（P0 已掌握，后续在 B2 组合设计 / B3 货架精算中作为判别尺度复用，不再单列）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>B2 产品类型及功能</strong></td>
+<td>体系及<strong>保障需求</strong>：讲清三张主力保单（寿/重/医）保什么</td>
+<td><strong>储备需求</strong>：从"保风险"延伸到"攒钱"，用支出缺口看清储蓄型保险</td>
+<td><strong>养老 / 教育需求</strong>：把"未来要花的钱"提前配好，做专项规划</td>
+<td><strong>传承需求</strong>：传承与家企隔离，大额保单护住家族财富</td>
+</tr>
+<tr>
+<td><strong>B3 产品货架全景</strong></td>
+<td>知道公司有哪些产品品类和大致定位，会算基础保额</td>
+<td>—（P0 已掌握，高阶精算在 P7-9 标杆的"动态现金流模型"中深化）</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：B1、B3 仅在 P0 阶段系统学习一次（标注"暂无"的层级不重复开课）；真正持续螺旋的是 <strong>B2</strong>——同一"产品类型及功能"在四个阶段分别教 保障→储备→养老教育→传承，深度逐级递增。</p>
+</blockquote>
+<p><strong>螺旋式上升证据（以 B2 为例）</strong>：
+- B2 从"讲清三张保单"到"传承与家企隔离"——认知层级从<strong>理解</strong>上升到<strong>创建</strong>
+- 这正是数学教材"螺旋式上升"的编排原则：同一核心概念在不同学段反复出现、每次更深</p>
+<h5 id="④-教材编写推导链小结_1">④ 教材编写推导链小结</h5>
+<pre><code>《数学课标》六大素养（数学抽象/逻辑推理/建模/运算/数据分析/直观想象）
+    ↓ &quot;翻译&quot;为代理人工作语言
+数学的&quot;工具学科&quot;属性（其他理科的基础）
+    ↓ 映射
+保险方案设计的底层计算工具（抽象风险→建模匹配→精确运算→数据证明）
+    ↓ 自然产出
+B1(原则抽象) + B2(需求建模) + B3(货架精算)
+    ↓ 螺旋式编排
+四个成长阶段，每个模块按 Bloom 六级递进深化
+</code></pre>
+<hr />
+<h4 id="C-物理课-保险-服务解决方案">C · 物理课 — 保险+服务解决方案 🔧</h4>
+<blockquote>
+<p><strong>学科精神：构建系统 + 杠杆与相互作用 + 能量守恒</strong>
+<strong>核心认知：</strong> 做方案 → 平安是最好的选择</p>
+</blockquote>
+<h5 id="①-国家课标素养锚定_2">① 国家课标素养锚定</h5>
+<p>《2022 义务教育科学课程标准》（物理/化学/生物共用）规定理科四大核心素养：<strong>科学观念、科学思维、探究实践、态度责任</strong>。物理教材采用<strong>"大单元设计"</strong>编排逻辑——以"力与运动""能量""电与磁"等核心概念为大单元主题，围绕主题组织知识、实验和探究活动，帮助学生形成<strong>结构化的知识网络</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>国家理科核心素养（物理侧重）</th>
+<th>物理教材编写特征</th>
+<th>代理人能力翻译</th>
+<th>落地知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>科学观念（系统认知）</strong></td>
+<td>物理"力与运动/能量/电与磁"大单元，形成完整世界观</td>
+<td>认知保险+医养+综金的全谱系工具及其相互关系</td>
+<td><strong>→ C1 医健养老服务全景 + C2 综合金融产品全景</strong>（系统认知层）</td>
+</tr>
+<tr>
+<td><strong>科学思维（建模求解）</strong></td>
+<td>物理建模：把现实问题抽象成物理模型后求最优解</td>
+<td>把客户收入/负债/责任/风险抽象成保障模型，不背产品而是建模型求解</td>
+<td><strong>→ C3 产服方案设计</strong>（建模求解层）</td>
+</tr>
+<tr>
+<td><strong>探究实践（实验步骤）</strong></td>
+<td>物理实验：假设→设计→操作→观察→记录→分析→结论</td>
+<td>销售流程标准化：KYC→需求分析→方案设计→呈讲解→促成→售后</td>
+<td><strong>→ C4 专业化销售流程</strong>（实践步骤层）</td>
+</tr>
+<tr>
+<td><strong>态度责任（科学伦理）</strong></td>
+<td>科学家的社会责任：研究成果造福人类</td>
+<td>代理人责任：方案必须真正解决客户问题，不是卖产品</td>
+<td><strong>贯穿 C1-C4</strong>（每个环节都要问"这对客户真的好吗？"）</td>
+</tr>
+</tbody>
+</table>
+<h5 id="②-学科特质-代理人能力对应_2">② 学科特质 → 代理人能力对应</h5>
+<table>
+<thead>
+<tr>
+<th>物理特质（源自理科教材"大单元设计"逻辑）</th>
+<th>代理人方案设计对应</th>
+<th>具体表现（与 2.0 知识点对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>建模思维</strong>（把现实抽象成模型求解最优解）</td>
+<td>把客户收入/负债/责任/风险抽象成保障模型</td>
+<td>不背产品参数，而是建模型求解 → 对应 <strong>C3 产服方案设计</strong></td>
+</tr>
+<tr>
+<td><strong>杠杆/力矩</strong>（以小博大，优化资源配置）</td>
+<td>保险是金融杠杆，最小保费撬最大保额</td>
+<td>用"力矩"原理解释资产配置逻辑 → 对应 <strong>C3</strong></td>
+</tr>
+<tr>
+<td><strong>系统耦合</strong>（多物体相互作用，追求系统最优）</td>
+<td>多产品/多服务组合求系统最优，而非单品堆叠</td>
+<td>整体架构 &gt; 单品堆砌 → 对应 <strong>C1+C2+C3 的综合运用</strong></td>
+</tr>
+<tr>
+<td><strong>能量守恒</strong>（输入=输出，不超不欠）</td>
+<td>风险敞口 = 保障覆盖，方案令两者守恒平衡</td>
+<td>不超不欠，风险闭合 → 对应 <strong>C3 方案设计的完整性检验</strong></td>
+</tr>
+<tr>
+<td><strong>共振/共鸣</strong>（同频才能有效传递能量）</td>
+<td>方案与客户人生阶段"同频共振"才讲得进、听得懂</td>
+<td>错频方案客户自动屏蔽 → 对应 <strong>C4 KYC + 方案讲解</strong></td>
+</tr>
+<tr>
+<td><strong>原理导向</strong>（掌握"为什么"，而不只是"是什么"）</td>
+<td>掌握"为什么这样配"的底层原理，条件一变能重新建模</td>
+<td>不背方案模板 → 对应 <strong>C3 + C4</strong></td>
+</tr>
+</tbody>
+</table>
+<h5 id="③-平安是最好的选择-的物理解释">③ "平安是最好的选择"的物理解释</h5>
+<ul>
+<li>平安拥有最完整的"<strong>物理常量表</strong>"——保险+医养+综金全谱系工具，能在<strong>同一个系统</strong>内完成"风险识别→量化→对冲"的完整闭环</li>
+<li>其他机构往往缺胳膊少腿（或只有保险、或缺医养），无法在同一物理系统内求解，方案必然有"能量缺口"</li>
+<li>所以<strong>做方案时，平安是最优解</strong>——这不是话术，是<strong>系统完整性的物理事实</strong></li>
+<li>竞品对比不是贬低别人，而是清晰展示"平安常量表"的完整性（就像物理考试给公式表一样，工具越全，能解的题越难、越准）</li>
+</ul>
+<h5 id="④-四阶段螺旋进阶-洋葱图文字版">④ 四阶段螺旋进阶（洋葱图文字版）</h5>
+<table>
+<thead>
+<tr>
+<th>知识模块</th>
+<th>年内新人（P0）</th>
+<th>P1-3（转正/达钻）</th>
+<th>P4-6（持续达钻/高绩优）</th>
+<th>P7-9（行业标杆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1 医健养老服务全景</strong></td>
+<td>体系解读 + 安有医 / 安有护：知道平安医养"有哪些、管什么"</td>
+<td>—（P1-3 暂无，本阶段由 C2 / C3 / C4 承接）</td>
+<td>就医通 / 臻享家医 / 居家：能为客户精准配对医疗服务</td>
+<td>御享国医 / 康养 / 私董保健医 / 家办：整合为差异化竞争武器</td>
+</tr>
+<tr>
+<td><strong>C2 综合金融产品全景</strong></td>
+<td>体系解读 + 财险：知道保险之外还有哪些金融工具</td>
+<td>团险 / 银行 / 证券：识别综金需求并做初步转介</td>
+<td>保险金信托：让保障与传承握手</td>
+<td>家族信托：高客财富的顶层架构</td>
+</tr>
+<tr>
+<td><strong>C3 产服方案设计</strong></td>
+<td>四个百万 / 长储 / 养老守护（税优版）：三套基础模型</td>
+<td>财富 2.0 计划：从产品到方案的一次跃迁</td>
+<td>旺旺成长 / 双金储备 / 养老守护升级 / 少用多传 / 时间灵活退休：五大方案组合拳</td>
+<td>金额灵活养老 / 高保额传承计划：高客定制双旗舰</td>
+</tr>
+<tr>
+<td><strong>C4 专业化销售流程</strong></td>
+<td>画图说保险 / 方案呈现结构 / 促成概念</td>
+<td>方案讲解 / 促成动作：从稿子到成交</td>
+<td>家庭结构图 / 识别购买信号：精准触发</td>
+<td>KYC 深度访谈：挖出客户自己都没说的需求</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：C1 在 P1-3 为"暂无"，该阶段由 C2（综金）/ C3（方案）/ C4（流程）承接，医养服务在 P4-6 起重新螺旋进入。</p>
+</blockquote>
+<h5 id="⑤-教材编写推导链小结">⑤ 教材编写推导链小结</h5>
+<pre><code>《科学课标》理科四大素养（科学观念/科学思维/探究实践/态度责任）
+    + 物理&quot;大单元设计&quot;编排逻辑（力与运动/能量/电与磁）
+    ↓ &quot;翻译&quot;为代理人工作语言
+方案设计 = 为客户人生风险构建&quot;保障物理系统&quot;
+    ↓ 自然产出
+C1(系统认知:医养+综金全景) + C2(系统认知续) + C3(建模求解:方案设计) + C4(探究实践:销售流程)
+    ↓ 核心认知落地
+&quot;平安常量表&quot;完整性 = 物理系统的工具完备性 = 最优解的科学依据
+    ↓ 螺旋式编排
+四个阶段：从&quot;知道有这些工具&quot;到&quot;能用工具建系统&quot;到&quot;创新系统模式&quot;
+</code></pre>
+<hr />
+<h4 id="D-化学课-客户经营">D · 化学课 — 客户经营 ⚗️</h4>
+<blockquote>
+<p><strong>学科精神：元素反应 + 化学键粘性 + 价值守恒</strong>
+<strong>核心认知：</strong> 客户经营是最好的投资，是行善积德的大爱</p>
+</blockquote>
+<h5 id="①-国家课标素养锚定_3">① 国家课标素养锚定</h5>
+<p>化学教材在理科四大核心素养基础上，特别强调<strong>"变化观"</strong>——物质通过化学反应发生本质变化（<strong>质变</strong>），生成新物质。化学教材的大概念主线包括"物质的组成与结构""物质的化学变化""化学与社会发展"。</p>
+<table>
+<thead>
+<tr>
+<th>国家理科核心素养（化学侧重）</th>
+<th>化学教材编写特征</th>
+<th>代理人能力翻译</th>
+<th>落地知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>科学观念（变化观）</strong></td>
+<td>化学反应的本质是"质变"——物质性质发生根本改变</td>
+<td>客户关系的本质变化：从陌生人到信任者再到终身伙伴的<strong>质变</strong></td>
+<td><strong>→ D1 多渠道开拓新客</strong>（反应起始：创设条件让反应开始）</td>
+</tr>
+<tr>
+<td><strong>科学思维（系统思维）</strong></td>
+<td>元素周期表的系统性：掌握元素性质才能预测反应</td>
+<td>掌握 A(读懂人)+B(算清账)+C(做好方案) 各"元素"的属性与用法</td>
+<td><strong>→ 贯穿 D1-D3</strong>（经营三要素的系统调用）</td>
+</tr>
+<tr>
+<td><strong>探究实践（实验设计与调控）</strong></td>
+<td>化学实验：控制反应条件（温度/浓度/催化剂）来控制反应速率和产物</td>
+<td>经营节奏把控：什么时候跟进、用什么方式、投入多大力度</td>
+<td><strong>→ D2 客户服务深耕</strong>（反应条件调控与催化）</td>
+</tr>
+<tr>
+<td><strong>态度责任（社会责任）</strong></td>
+<td>绿色化学：化学反应要对环境和社会负责</td>
+<td>经营要对客户负责：不是"成交就好"，而是真正帮客户解决问题</td>
+<td><strong>→ D3 客户分层经营</strong>（把精力投入到最有价值的"反应"上）</td>
+</tr>
+</tbody>
+</table>
+<h5 id="②-学科特质-代理人能力对应_3">② 学科特质 → 代理人能力对应</h5>
+<table>
+<thead>
+<tr>
+<th>化学特质（源自化学教材"物质变化"主线逻辑）</th>
+<th>代理人客户经营对应</th>
+<th>具体表现（与 2.0 知识点对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>元素/元素周期表</strong></td>
+<td>掌握 A+B+C 各"元素"的属性与用法</td>
+<td>先认识每个专业能力的"化学性质"，才能在经营中灵活调配 → 对应 <strong>D1-D3 的综合调用</strong></td>
+</tr>
+<tr>
+<td><strong>化学反应（质变）</strong></td>
+<td>与客户"发生反应"——关系从陌生到信任的<strong>质变</strong></td>
+<td>不是流程对接，是真正的"反应" → 可观测：<strong>转介绍率提升、续保率提升</strong></td>
+</tr>
+<tr>
+<td><strong>化学键 → 客户粘性</strong></td>
+<td>反应形成的键 = 客户粘性</td>
+<td>信任越深，键越强，越不易流失 → 可观测：<strong>客户流失率降低</strong></td>
+</tr>
+<tr>
+<td><strong>反应条件/催化剂</strong></td>
+<td>信任程度、亲密度、人生关键事件是反应条件</td>
+<td>一次雪中送炭可能是"催化剂"，加速信任质变 → 对应 <strong>D2 差异化服务/个性化服务</strong></td>
+</tr>
+<tr>
+<td><strong>反应速率/化学平衡/可逆</strong></td>
+<td>关系推进节奏、转介绍速率；危机中关系可"可逆修复"</td>
+<td>经营是动态调控，不是一锤子买卖 → 对应 <strong>D2 服务深耕</strong></td>
+</tr>
+<tr>
+<td><strong>质量守恒定律</strong></td>
+<td>价值守恒：你给客户的价值(A+B+C 投入)守恒地转化为客户回馈</td>
+<td>行善积德 = 价值守恒，<strong>不是玄学，是可量化的经营规律</strong> → 可观测：<strong>投入时间 vs 回报(续保+转介绍+口碑)</strong></td>
+</tr>
+<tr>
+<td><strong>产物/新物质</strong></td>
+<td>信任、转介绍、终身价值，是关系反应的"产物"</td>
+<td>投入三科专业能力，产出客户资产 → 对应 <strong>D3 分层经营（价值评估）</strong></td>
+</tr>
+</tbody>
+</table>
+<h5 id="③-行善积德的大爱-的化学解释-去玄学化">③ "行善积德的大爱"的化学解释（去玄学化）</h5>
+<ul>
+<li>经营不是一套固定话术（那只是"背某个化学方程式"），而是<strong>掌握反应方法论</strong>——条件一变，重新调配 A+B+C 的投入比例</li>
+<li><strong>与客户"发生化学反应"</strong>：经营的关键不是"维护动作"，而是让 A+B+C 三科能力在客户身上真正"反应"出信任的<strong>质变</strong>。客户能感觉到这是不是"真反应"</li>
+<li><strong>客户粘性来自化学键，不是靠黏着</strong>：信任越深，键越强，客户越不愿流失。粘性是用真实价值"键合"出来的，不是靠频繁打扰维系出来的</li>
+<li><strong>"行善积德" = 质量守恒定律</strong>：持续向客户关系投入真实的 A+B+C 价值，关系就守恒地产出信任与回报。这是<strong>可设计、可经营、可量化</strong>的（投入时间/精力 ↔ 续保率/转介绍率/客单价），不是道德说教</li>
+<li>D 因此成为<strong>综合合成层</strong>：站在 A+B+C 之上，把三科专业能力"反应"成长期的客户资产</li>
+</ul>
+<h5 id="④-四阶段螺旋进阶-洋葱图文字版_1">④ 四阶段螺旋进阶（洋葱图文字版）</h5>
+<table>
+<thead>
+<tr>
+<th>知识模块</th>
+<th>年内新人（P0）</th>
+<th>P1-3（转正/达钻）</th>
+<th>P4-6（持续达钻/高绩优）</th>
+<th>P7-9（行业标杆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1 多渠道开拓新客</strong></td>
+<td>从缘故/亲友开始，学习基本的转介绍话术</td>
+<td>拓展到私域运营、个人 IP 初步建立</td>
+<td>构建多渠道获客体系（综金/影响力中心/跨行业），形成稳定的新客来源</td>
+<td>打造个人品牌/行业影响力中心，新客主动找上门</td>
+</tr>
+<tr>
+<td><strong>D2 客户服务深耕</strong></td>
+<td>知道"三节一生"的概念，能在节日发问候</td>
+<td>能做基础的保全服务和差异化服务</td>
+<td>能设计个性化的客户服务计划，成为客户家庭的"保险顾问"</td>
+<td>成为客户不可或缺的"家庭财务伙伴"，服务本身就是获客来源</td>
+</tr>
+<tr>
+<td><strong>D3 客户分层经营</strong></td>
+<td>建立基础客户档案（来源 / 画像 / 触点）</td>
+<td>动态维护档案，判断"反应"是否持续</td>
+<td>建立客户价值评估体系，ABC 分级、资源向高价值倾斜</td>
+<td>—（P7-9 暂无，分层成果在 D1 个人品牌 / D2 个性化服务中自然兑现）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>螺旋式上升证据</strong>：
+- D1 从"靠缘故"到"个人品牌"——获客能力从<strong>依赖外部</strong>到<strong>建立内生引力场</strong>
+- D2 从"节日问候"到"家庭财务伙伴"——服务深度从<strong>礼仪层面</strong>到<strong>战略层面</strong>
+- D3 从"建档案"到"客户价值评估体系"——经营精度从<strong>直觉驱动</strong>到<strong>数据驱动</strong>（P7-9 暂无，分层成果融入 D1 / D2）</p>
+<h5 id="⑤-教材编写推导链小结_1">⑤ 教材编写推导链小结</h5>
+<pre><code>《科学课标》理科四大素养 + 化学&quot;变化观&quot;（物质组成→化学变化→社会发展）
+    ↓ &quot;翻译&quot;为代理人工作语言
+客户经营 = 与客户的&quot;关系化学反应&quot;（从陌生→信任的质变）
+    ↓ 自然产出
+D1(反应起始:开拓新客/创设条件) + D2(反应过程:服务深耕/条件调控/催化) + D3(反应产物:分层经营/价值提纯)
+    ↓ 核心认知落地
+&quot;行善积德&quot; = 质量守恒定律（可量化、可经营、非玄学）
+    ↓ 螺旋式编排
+四个阶段：从&quot;学会发起反应&quot;到&quot;掌控反应条件&quot;到&quot;经营反应生态系统&quot;
+</code></pre>
+<hr />
+<h4 id="E-通用能力-道德与法治课">E · 通用能力 — 道德与法治课 ⚖️</h4>
+<blockquote>
+<p><strong>学科精神：价值认同 + 道德修养 + 法治底线 + 健全人格</strong>
+<strong>核心认知：</strong> 守底线、修品德、担责任——让专业能力与正确价值观同频，行稳致远</p>
+</blockquote>
+<h5 id="①-国家课标素养锚定_4">① 国家课标素养锚定</h5>
+<p>E 对标的是《2022 义务教育道德与法治课程标准》规定的本门课程<strong>五大核心素养</strong>：<strong>政治认同、道德修养、法治观念、健全人格、责任意识</strong>。统编《道德与法治》教材采用<strong>"螺旋上升、生活逻辑"</strong>编写逻辑——以"自我→家庭→学校→社会→国家→世界"不断扩展的生活为线索，把价值观、品格与法治意识<strong>融入真实情境养成</strong>，而非背诵条文。这正是 E 作为"通用能力底座"最贴切的学科原型：它解决的不是"某一门专业知识"，而是"代理人作为一个'人'的底层操作系统"。</p>
+<p>我们将道法五大素养"翻译"为代理人的通用能力：</p>
+<table>
+<thead>
+<tr>
+<th>国家道法核心素养</th>
+<th>统编教材编写特征</th>
+<th>代理人能力翻译</th>
+<th>落地知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>责任意识</strong></td>
+<td>对自己、家庭、社会主动担当</td>
+<td>把职业发展、客户利益当成自己的责任，目标感与担当驱动行为</td>
+<td><strong>→ E1 目标管理</strong>（转正→达钻→持续达钻→高绩优→行业标杆，逐级担起更大责任）</td>
+</tr>
+<tr>
+<td><strong>道德修养</strong></td>
+<td>诚信、敬业、友善等个人与职业道德</td>
+<td>把诚信、自律、敬业外化为日常展业习惯，职业操守成自然</td>
+<td><strong>→ E2 标准化展业习惯</strong>（基本要求→核心习惯固化→工作体系→习惯传承）</td>
+</tr>
+<tr>
+<td><strong>健全人格</strong></td>
+<td>自尊自信、理性平和、坚韧乐观、自我激励</td>
+<td>面对拒绝与瓶颈不崩盘，长期主义定力与内在驱动力</td>
+<td><strong>→ E3 长期主义与狼性自驱</strong>（职业认证/抗压/内激励/长期主义定力）</td>
+</tr>
+<tr>
+<td><strong>法治观念</strong></td>
+<td>尊法学法守法用法，知底线、守规则</td>
+<td>知销售红线、守合规底线，在监管框架内经营</td>
+<td><strong>→ E5 合规经营与消费者保护</strong>（销售红线/规范/冲突化解/品牌建设）</td>
+</tr>
+<tr>
+<td><strong>法治观念 + 道德修养（数字化延伸）</strong></td>
+<td>数字化时代遵守规则、保护隐私、科技向善</td>
+<td>在法治与伦理框架下善用 AI：合规用数、保护客户隐私、科技向善</td>
+<td><strong>→ E4 AI赋能销售</strong>（文案话术/销售增效/财富规划辅助，均在合规边界内）</td>
+</tr>
+<tr>
+<td><strong>政治认同（价值总纲）</strong></td>
+<td>认同国家发展道路与主流价值观，有家国情怀</td>
+<td>认同保险事业的社会价值、认同公司使命，是责任感与长期主义的根</td>
+<td><strong>贯穿 E1–E5</strong>（价值认同是其他四项素养的底层动力）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>生活逻辑对照</strong>：
+- 道法教材从"自我生活"扩展到"社会与国家"；E 的通用能力也从"自我管理（E1/E2）"→"自我驱动（E3）"→"对客、对社会负责（E4/E5）"逐级扩展
+- 道法不教死知识，而在<strong>真实情境中养成</strong>——E 的五个模块也都强调"在真实展业中练成"，不是背出来而是做出来的</p>
+<h5 id="②-道法素养-代理人能力对应">② 道法素养 → 代理人能力对应</h5>
+<table>
+<thead>
+<tr>
+<th>道法核心素养（国家课标定位）</th>
+<th>在通用能力中的角色</th>
+<th>对应"价值/品德/人格/底线"</th>
+<th>具体表现（与 2.0 知识点对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>责任意识</strong></td>
+<td>目标感与担当的源头</td>
+<td><strong>担责任</strong></td>
+<td>主动设定阶梯目标并跟踪达成，不是被考核逼着走 → <strong>E1 目标管理</strong></td>
+</tr>
+<tr>
+<td><strong>道德修养</strong></td>
+<td>诚信自律，职业操守成自然</td>
+<td><strong>修品德</strong></td>
+<td>把拜访/记录/复盘练成肌肉记忆，诚信展业不靠监督 → <strong>E2 标准化展业习惯</strong></td>
+</tr>
+<tr>
+<td><strong>健全人格</strong></td>
+<td>抗挫折、自我激励、长期定力</td>
+<td><strong>强人格</strong></td>
+<td>面对拒绝不崩盘、面对瓶颈能突破 → <strong>E3 长期主义与狼性自驱</strong></td>
+</tr>
+<tr>
+<td><strong>法治观念</strong></td>
+<td>价值观底线、合规意识、社会责任</td>
+<td><strong>守底线</strong></td>
+<td>知红线、守底线，让专业能力走在正确轨道上 → <strong>E5 合规经营与消保</strong></td>
+</tr>
+<tr>
+<td><strong>法治观念 + 道德修养（数字延伸）</strong></td>
+<td>科技向善、合规用数、护隐私</td>
+<td><strong>善用工具不越界</strong></td>
+<td>AI 生成不夸大不误导、客户数据不滥用 → <strong>E4 AI赋能销售</strong></td>
+</tr>
+<tr>
+<td><strong>政治认同（价值总纲）</strong></td>
+<td>认同事业价值，才有长久内驱</td>
+<td><strong>方向保证</strong></td>
+<td>相信"保险是善的事业"，责任感与长期定力由此而生 → 贯穿 <strong>E1–E5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>综合解读</strong>：
+- E 现在<strong>聚焦一门《道德与法治》</strong>，解决的是代理人的"底层操作系统"：<strong>价值观（政治认同）+ 品德（道德修养）+ 人格（健全人格）+ 底线（法治观念）</strong>
+- 这四大件，决定了 A/B/C/D 的专业能力<strong>往哪个方向使、能不能长久使、会不会翻车</strong>
+- E4 在道法框架下被重新定义：不是"用工具偷懒"，而是"在法治与伦理边界内善用科技"——AI 是放大器，但放大器不能放大违规
+- <strong>政治认同贯穿 E1–E5</strong>：认同事业的社会价值，是责任感和长期主义真正的根——这也解释了为什么 E 贯穿全部四个阶段、支撑 A/B/C/D 有效学习</p>
+<h5 id="③-四阶段螺旋进阶-洋葱图文字版_2">③ 四阶段螺旋进阶（洋葱图文字版）</h5>
+<table>
+<thead>
+<tr>
+<th>知识模块</th>
+<th>年内新人（P0）</th>
+<th>P1-3（转正/达钻）</th>
+<th>P4-6（持续达钻/高绩优）</th>
+<th>P7-9（行业标杆）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1 目标管理</strong></td>
+<td>明确转正目标，知道考核标准</td>
+<td>设定月度/季度业绩目标，跟踪达成进度</td>
+<td>建立年度目标体系（业绩+产能+团队），数据化运营</td>
+<td>以行业标杆为目标，参与/引领行业排名竞争</td>
+</tr>
+<tr>
+<td><strong>E2 标准化展业习惯</strong></td>
+<td>养成基本的日/周工作习惯（拜访量/记录/复盘）</td>
+<td>核心习惯固化，形成个人工作 SOP</td>
+<td>建立完整的工作体系（时间管理/客户管理/健康管理）</td>
+<td>习惯传承：能把成功习惯复制给团队成员/徒弟</td>
+</tr>
+<tr>
+<td><strong>E3 长期主义与狼性自驱</strong></td>
+<td>了解行业前景，建立基本职业认同感</td>
+<td>通过初级职业认证，建立阶段性成就感</td>
+<td>形成内在激励体系，抗压能力和自我调节能力强</td>
+<td>成为行业"布道者"，长期主义成为个人品牌标签</td>
+</tr>
+<tr>
+<td><strong>E4 AI赋能销售</strong></td>
+<td>知道 AI 可以辅助写文案/整理资料</td>
+<td>能用 AI 工具生成基础文案和话术</td>
+<td>AI 深度融入工作流（财富规划辅助/专业内容生成）</td>
+<td>能评测和选型 AI 工具，带领团队建立 AI 工作标准</td>
+</tr>
+<tr>
+<td><strong>E5 合规经营与消保</strong></td>
+<td>记住销售红线（什么绝对不能说）</td>
+<td>熟悉销售规范，能在常见场景中避免违规</td>
+<td>能处理复杂的合规冲突，建立个人合规品牌</td>
+<td>成为团队合规顾问，参与公司合规文化建设</td>
+</tr>
+</tbody>
+</table>
+<h5 id="④-教材编写推导链小结_2">④ 教材编写推导链小结</h5>
+<pre><code>《道法课标》五大素养（政治认同/道德修养/法治观念/健全人格/责任意识）
+    ↓ &quot;翻译&quot;为代理人通用能力
+道法的&quot;生活逻辑&quot;：自我(目标/习惯) → 自我驱动(人格) → 对客对社会负责(合规/科技向善)
+    ↓ 自然产出
+E1(目标管理/责任意识) + E2(展业习惯/道德修养) + E3(长期主义/健全人格)
+  + E4(AI赋能/法治+道德的数字延伸) + E5(合规经营/法治观念)
+    ↓ 价值总纲
+政治认同贯穿 E1–E5：认同事业价值，是责任感与长期主义的根
+    ↓ 贯穿特性
+E 像道法课一样&quot;融入真实生活养成&quot;——不是某一阶段的课，而是贯穿全部四个阶段、支撑 A/B/C/D 走在正确轨道上
+</code></pre>
+<hr />
+<h3 id="2-4-五大学科教材编写逻辑总览-新增">2.4 五大学科教材编写逻辑总览【新增】</h3>
+<p>以下汇总表供领导快速审阅和对外宣讲使用。每一行回答一个核心质疑。</p>
+<table>
+<thead>
+<tr>
+<th>质疑问题</th>
+<th>A 语文·需求洞察</th>
+<th>B 数学·意义功用</th>
+<th>C 物理·解决方案</th>
+<th>D 化学·客户经营</th>
+<th>E 道德与法治·价值行为底座</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>为什么是这门课？</strong></td>
+<td>对标语文四大素养（语言运用/思维/文化自信/审美创造）</td>
+<td>对标数学六大素养（抽象/推理/建模/运算/数据/直观想象）</td>
+<td>对标理科四大素养（科学观念/思维/探究实践/态度责任），物理"大单元设计"</td>
+<td>对标理科素养+化学"变化观"（质变/反应/守恒）</td>
+<td>对标《道法课标》五大素养（政治认同/道德修养/法治观念/健全人格/责任意识）</td>
+</tr>
+<tr>
+<td><strong>知识点怎么来的？</strong></td>
+<td>双线组元→人文主题("中国人生命叙事")+语文要素("读人说话")→自然产出 A1(底层基因)/A2(思维模式)/A3(人生困局)</td>
+<td>工具学科属性→抽象风险/建模匹配/精确运算→自然产出 B1/B2/B3</td>
+<td>大单元设计→系统认知/建模求解/探究实践→自然产出 C1-C4</td>
+<td>变化观主线→反应起始/反应过程/反应产物→自然产出 D1/D2/D3</td>
+<td>道法"生活逻辑"(自我→社会)→责任/品德/人格/法治/科技向善→自然产出 E1-E5（政治认同贯穿）</td>
+</tr>
+<tr>
+<td><strong>编排逻辑是什么？</strong></td>
+<td>语文"三位一体"（教读→自读→课外阅读）：课堂学方法→自学迁移→实战精进</td>
+<td>数学"螺旋式上升"：同一概念四次出现，每次按 Bloom 六级递进</td>
+<td>物理"建模求解"：从认知系统→掌握工具→建模型→创新方案</td>
+<td>化学"反应调控"：学会发起反应→控制条件→经营反应生态</td>
+<td>道法"螺旋上升+生活逻辑"：从自我管理→自我驱动→对客对社会负责，在真实展业中养成</td>
+</tr>
+<tr>
+<td><strong>进阶证据在哪？</strong></td>
+<td>A1: 知道基因→识别主导基因→预判风险态度→方法论输出</td>
+<td>B2: 保障需求→储备需求→养老/教育需求→传承需求</td>
+<td>C3: 学模板→调参数→定制方案→创新方案模式</td>
+<td>D1: 靠缘故→多渠道→品牌获客→影响力中心</td>
+<td>E2: 基本习惯→SOP→工作体系→习惯传承复制</td>
+</tr>
+<tr>
+<td><strong>怎么保证质量？</strong></td>
+<td>业务关(案例真实性) + 教学关(读人/共情训练有效性) + 合规关(无诱导话术)</td>
+<td>业务关(参数准确性) + 教学关(计算逻辑易懂) + 合规关(无夸大收益)</td>
+<td>业务关(方案可行性) + 教学关(流程可复制) + 合规关(无误导搭配)</td>
+<td>业务关(经营方法有效) + 教学关(节奏把控合理) + 合规关(无骚扰营销)</td>
+<td>业务关(习惯可执行) + 教学关(目标可达成) + 合规关(红线+AI伦理全覆盖)</td>
+</tr>
+<tr>
+<td><strong>对标哪个 PDF 章节？</strong></td>
+<td>PDF 3.1 语文"双线组元+三位一体"</td>
+<td>PDF 3.2 数学"螺旋式上升+结构化设计"</td>
+<td>PDF 3.6 理科"探究实践+大单元设计"</td>
+<td>PDF 3.6 理科+化学"变化观"</td>
+<td>PDF 3.7 道德与法治</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>对齐说明（权威骨架）</strong>：以上各科目 ③ 的层级分布已严格对齐《A-E能力汇总_分P》权威文件——凡标注"—（暂无）"的层级（B1/B3 的 P1-3 起、C1 的 P1-3、D3 的 P7-9）本方案不再重复开课，仅在该知识点首次出现的层级系统学习一次，后续作为工具在相关单元中复用。全体系共 <strong>20 分册（5 学科 × 4 阶段）／ 18 个二级单元 ／ 64 个三级课时</strong>，各科目详细分册单元设计见对应 A～E 科基准文件。</p>
+</blockquote>
+<hr />
+<h3 id="2-5-下一步工作项-待确认">2.5 下一步工作项【待确认】</h3>
+<p>以上 2.3 + 2.4 解决了"<strong>为什么是这五门课、为什么是这些知识点、为什么这样编排</strong>"的理论论证问题。接下来的工作是<strong>从"学科大纲"下沉到"教材正文"</strong>，建议按以下顺序推进：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>工作项</th>
+<th>说明</th>
+<th>对标 PDF 流程节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>研制每个知识点的学习目标</strong></td>
+<td>按 Bloom 六级定义每个 A1/A2...E5 在四个阶段的"学完后能做到什么"</td>
+<td>→ "研制编写大纲"</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>编写样章（建议优先 B1 或 A1）</strong></td>
+<td>选一个知识点做完整课件样例：pain point hook → knowledge → case → practice → takeaway</td>
+<td>→ "编写样章"</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>试教试用</strong></td>
+<td>找 10–20 名对应阶段的代理人试学，收集反馈</td>
+<td>→ "试教试用"</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>征求意见 + 修改完善</strong></td>
+<td>业务专家审专业性 + 培训专家审教学设计 + 合规审红线</td>
+<td>→ "征求意见→修改完善"</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>提交审核 + 版本发布</strong></td>
+<td>三审三校通过后上线，建立版本记录</td>
+<td>→ "提交审核"</td>
+</tr>
+</tbody>
+</table></div></div><div id="tab-a" class="tab-panel" style="display:none"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#A-科基准单元设计-整合版-分P-对齐版-v3">A 科基准单元设计（整合版 · 分P 对齐版 v3）</a></li><li class="toc-l2"><a href="#一-单元命名三原则-确保-看得懂-有吸引力">一、单元命名三原则（确保"看得懂、有吸引力"）</a></li><li class="toc-l2"><a href="#二-A-科三层骨架总览">二、A 科三层骨架总览</a></li><li class="toc-l2"><a href="#三-分册一-A-P0-年内新人-8-单元">三、分册一 · A·P0 年内新人（8 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U2-U4-U5">课时螺旋（示例：U2 / U4 / U5）</a></li><li class="toc-l2"><a href="#四-分册二-A-P1-3-转正期-7-单元">四、分册二 · A·P1-3 转正期（7 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U2-U6">课时螺旋（示例：U1 / U2 / U6）</a></li><li class="toc-l2"><a href="#五-分册三-A-P4-6-绩优期-6-单元">五、分册三 · A·P4-6 绩优期（6 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U3-U5">课时螺旋（示例：U1 / U3 / U5）</a></li><li class="toc-l2"><a href="#六-分册四-A-P7-9-高绩优-行业标杆-6-单元">六、分册四 · A·P7-9 高绩优·行业标杆（6 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U2-U4-U6">课时螺旋（示例：U2 / U4 / U6）</a></li><li class="toc-l2"><a href="#七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</a></li><li class="toc-l2"><a href="#八-版本说明">八、版本说明</a></li></ul></div><h1 id="A-科基准单元设计-整合版-分P-对齐版-v3">A 科基准单元设计（整合版 · 分P 对齐版 v3）</h1>
+<blockquote>
+<p><strong>定位</strong>：A · 客户需求洞察 ≈ <strong>语文课</strong>。
+学科核心素养：<strong>语言运用</strong>（听懂客户的话中话）+ <strong>思维能力</strong>（从表象洞察深层动机）+ <strong>文化自信</strong>（理解中国文化背景下的决策心理）+ <strong>审美创造</strong>（设计有温度的沟通方案）</p>
+<p><strong>知识点体系</strong>：
+- <strong>A1 中国人的底层基因</strong> — 家族本位、面子文化、关系社会、孝道驱动、集体主义
+- <strong>A2 中国人的思维模式</strong> — 显性需求 vs 隐性需求、决策心理、拒绝话术解读、弦外之音
+- <strong>A3 人生不同阶段的困局与挑战</strong> — 九类人群分组（按 P 阶段递进）
+  - P0：社会中坚 / 奋斗青年
+  - P1-3：而立一族 / 都市白领
+  - P4-6：临退天命 / 慈爱祖辈
+  - P7-9：创业新贵 / 创富一代 / 荣耀高堂</p>
+<p><strong>对齐说明</strong>：A 科三个二级知识点在四个阶段<strong>全满</strong>（无"暂无"），故四册均保留完整单元配置，总计 <strong>27 单元</strong>。本次更新对齐《A-E能力汇总_分P》权威文件，维持原有高颗粒度 U 单元结构。</p>
+</blockquote>
+<hr />
+<h2 id="一-单元命名三原则-确保-看得懂-有吸引力">一、单元命名三原则（确保"看得懂、有吸引力"）</h2>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>做法</th>
+<th>反例 → 正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>口语化</strong></td>
+<td>用代理人天天说的话，不堆术语</td>
+<td>"A1-家族本位认知" → <strong>"中国人的'家族本位'：为什么先问'给谁保'"</strong></td>
+</tr>
+<tr>
+<td><strong>有画面</strong></td>
+<td>一个具体场景/人物，让人脑补得出画面</td>
+<td>"人生阶段风险识别" → <strong>"房贷压身的中年人：收入中断的恐惧怎么聊"</strong></td>
+</tr>
+<tr>
+<td><strong>点价值</strong></td>
+<td>名字里就透出"学完能干嘛 / 解决什么痛点"</td>
+<td>"隐性需求分析技术" → <strong>"客户嘴上说的，和心里想的"</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="二-A-科三层骨架总览">二、A 科三层骨架总览</h2>
+<table>
+<thead>
+<tr>
+<th>分册（学科 × 阶段）</th>
+<th>阶段定位</th>
+<th>单元数</th>
+<th>知识点覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A·P0 年内新人</strong></td>
+<td>入门：建立客户洞察的基础认知框架——听得懂客户在说什么、为什么这么说</td>
+<td><strong>8</strong></td>
+<td>A1×3 · A2×3 · A3×2</td>
+</tr>
+<tr>
+<td><strong>A·P1-3 转正期</strong></td>
+<td>进阶：从"识别信号"到"深入对话"——能接住难言之隐，引导客户说出真正担忧</td>
+<td><strong>7</strong></td>
+<td>A1×2 · A2×2 · A3×2 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>A·P4-6 绩优期</strong></td>
+<td>深化：高净值人群的心理纵深——读懂夹心层、创富一代的复杂决策逻辑</td>
+<td><strong>6</strong></td>
+<td>A1×2 · A2×2 · A3×2</td>
+</tr>
+<tr>
+<td><strong>A·P7-9 高绩优·行业标杆</strong></td>
+<td>引领：从洞察者到意见领袖——能做家族财富顾问式的深度对话，输出方法论</td>
+<td><strong>6</strong></td>
+<td>A1×1 · A2×2 · A3×3</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>—</td>
+<td><strong>27</strong></td>
+<td>A1×8 · A2×9 · A3×9 · 综合×1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>课时螺旋采用 Bloom 六级（L1 记 → L2 懂 → L3 用 → L4 析 → L5 评 → L6 创）；每个单元 3–4 课时，考核/复盘型单元用 L4–L6。</p>
+</blockquote>
+<hr />
+<h2 id="三-分册一-A-P0-年内新人-8-单元">三、分册一 · A·P0 年内新人（8 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：建立客户洞察的基础认知框架——听得懂客户在说什么、为什么这么说。新人入职第一个月就要学会"不把客户当数据，把客户当一本人生书来读"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>人生有五种风险，每一种都有解法</td>
+<td>A1</td>
+<td>能准确说出五大风险类型（意外/健康/收入/责任/长寿）的定义与典型触发场景</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>中国人的"家族本位"：为什么先问"给谁保"</td>
+<td>A1</td>
+<td>理解"家族本位"如何决定投保动机与决策方式，能用自己的话讲清中西差异</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>客户嘴上说的，和心里想的</td>
+<td>A2</td>
+<td>能区分"说出口的"与"没说但真正在意的"，掌握 2 个隐性需求判断信号</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>"我再想想"背后真正的意思</td>
+<td>A2</td>
+<td>能解读客户三种常见推脱话术（再想想/回去商量/不缺钱）背后的真实顾虑</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>社会中坚：房贷车贷压身的中年人</td>
+<td>A3</td>
+<td>能复述社会中坚人群的核心困局（收入单一/负债高/上有老下有小），建立共情</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>奋斗青年：想拼又怕倒下的年轻人</td>
+<td>A3</td>
+<td>能复述奋斗青年人群的核心困局（健康透支/收入不稳/家庭期望压力），建立共情</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>脱敏案例演练：从"不要不要"到"跟我说说"</td>
+<td>A1+A2</td>
+<td>角色扮演中完成一次"接住拒绝→引导开口"的完整对话，用上基因+思维两套工具</td>
+</tr>
+<tr>
+<td>U8</td>
+<td>阶段一结业考：笔试 + 模拟面谈</td>
+<td>综合</td>
+<td>笔试（五大风险+家族本位+隐性需求）+ 模拟面谈（抽签场景，双项通过者结业）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U2-U4-U5">课时螺旋（示例：U2 / U4 / U5）</h3>
+<p><strong>U2 中国人的"家族本位"</strong>
+- <strong>L1 记</strong>：听"全家凑钱给老人治病"真实故事，提炼"家族本位"四字关键词；记住定义："以家庭整体利益为核心的个人决策模式"
+- <strong>L2 懂</strong>：对比中西方案例 —— 西方客户先问"保什么"，中国客户先问"给谁保"；理解"三明治一代"为何是保险黄金客群
+- <strong>L3 用</strong>：角色扮演 —— 客户说"我先想想"，用"家族本位"话术把话题拉回家庭保障（"张哥，您先想想没错，不过咱们今天聊的不是买不买，是万一出了事，您这个家谁来扛？"）
+- <strong>自测</strong>：写出 3 个"家族本位"影响投保决策的真实业务场景</p>
+<p><strong>U4 "我再想想"背后真正的意思</strong>
+- <strong>L1 记</strong>：三种推脱类型（拖延型/回避型/面子型）的特征话术与典型场景
+- <strong>L2 懂</strong>：逐句拆解 —— "再想想"=还没信任你；"回去商量"=需要给家人一个交代；"不缺钱"=不想暴露财务状况或怕被推销
+- <strong>L3 用</strong>：每种推脱配一套"接话+转场"话术模板，模拟对话练习
+- <strong>自测</strong>：给 3 段不同类型的拒绝录音转写文本，标注类型并写出应答</p>
+<p><strong>U5 社会中坚：房贷车贷压身的中年人</strong>
+- <strong>L1 记</strong>：社会中坚五维画像（年龄35-45/已婚有孩/房车贷/双方父母/职业瓶颈期）；三类核心风险敞口（收入中断/大病医疗/养老储备不足）
+- <strong>L2 懂</strong>：案例"李经理月供1.8万不敢请假"，拆解"表面光鲜→实际脆弱"的心理结构
+- <strong>L3 用</strong>：给定一份社会中坚客户的简案，完成困局诊断（标出3个风险点 + 1个情感切入点）
+- <strong>自测</strong>：从自己朋友圈找出一位符合"社会中坚"特征的人，写出他的困局画像</p>
+<hr />
+<h2 id="四-分册二-A-P1-3-转正期-7-单元">四、分册二 · A·P1-3 转正期（7 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：从"识别信号"到"深入对话"——转正后的代理人已经跑过一些客户，此时要升级的是"不只是听见，而是听懂"。重点训练接住难言之隐、引导深层担忧的能力。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>面子与隐忧：客户的难言之隐怎么接住</td>
+<td>A1</td>
+<td>能识别面子文化下的三种隐性需求（讳言负债/讳言收入/讳言健康），用不得罪人的方式接住</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>四把探询的钥匙：从表面问题到深层担忧</td>
+<td>A2</td>
+<td>掌握 4 种开放式探询技术（SPIN 改编版），能引导客户从"我没事"说到"其实我担心的是…"</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>房贷压身的中年人：而立一族的需求图谱</td>
+<td>A3</td>
+<td>读懂而立一族的核心困局（子女教育/房贷/职场瓶颈），能匹配保障优先级</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>新手爸妈的焦虑清单：都市白领的真实担忧</td>
+<td>A3</td>
+<td>读懂都市白领新手爸妈的核心困局（教育内卷/健康焦虑/职业不确定性），能做需求排序</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>听懂弦外之音：情绪 / 回避 / 语气里藏着需求</td>
+<td>A1+A2</td>
+<td>掌握"情绪—回避—语气—用词"四步法，能在对话中实时标注弦外之音</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>脱敏案例：一个拒绝三次最后成交的客户</td>
+<td>A1+A2+A3</td>
+<td>完整复盘一例多次拒绝→最终成交的全流程，识别每个转折点的洞察关键</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>阶段二实战考核：方案呈现 + 异议处理</td>
+<td>综合</td>
+<td>给定客户画像独立完成需求分析报告 + 方案讲解 + 3轮异议攻防</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U2-U6">课时螺旋（示例：U1 / U2 / U6）</h3>
+<p><strong>U1 面子与隐忧</strong>
+- <strong>L1 记</strong>：面子机制三型（讳言负债 = 怕被认为经济困难；讳言收入 = 怕被借被推销；讳言健康 = 忌讳 + 不敢面对）
+- <strong>L2 懂</strong>：案例对比 —— 同一句"不用了"，面子型客户 vs 价格型客户 vs 时机型客户的真实意图完全不同
+- <strong>L3 用</strong>：话术演练"给台阶" —— 把"不需要"转成"可能以后需要，但咱们先聊聊您家里…"的体面深聊
+- <strong>自测</strong>：写 1 段"接住难言之隐"的标准应答（任选一种面子型场景）</p>
+<p><strong>U2 四把探询的钥匙</strong>
+- <strong>L1 记</strong>：四钥匙名称与核心问题 —— ①背景钥（"能不能跟我聊聊…？"）②难点钥（"最让您头疼的是…？"）③暗示钥（"如果…的话会怎样？"）④需求效益钥（"解决这个问题的意义是…？"）
+- <strong>L2 懂</strong>：每把钥匙的适用时机与雷区 —— 背景钥破冰用但不能只停在闲聊；难点钥要在信任建立后用；暗示钥慎用别像恐吓
+- <strong>L3 用</strong>：教学对话脚本中将封闭式提问替换为对应的钥匙提问，完成一段 8–10 轮的探询对话
+- <strong>自测</strong>：就一个客户痛点，设计 4 把钥匙的递进式提问序列（背景→难点→暗示→需求效益）</p>
+<p><strong>U6 脱敏案例：一个拒绝三次最后成交的客户</strong>
+- <strong>L1 记</strong>：案例背景 —— 张女士，38岁，企业中层，三次拒绝分别是"太贵了""回家问问老公""等孩子上学再说"
+- <strong>L2 懂</strong>：逐次拆解 —— 第一次"太贵了"=价值感未建立；第二次"问问老公"=需要同盟者但不确定怎么跟家人说；第三次"等一等"=真的想买但时机不对
+- <strong>L3 用</strong>：小组讨论 —— 如果你是这位代理人在第三次会议，你会用什么方式打破僵局？列出至少2种路径
+- <strong>L4 析</strong>：对比自己的真实拒单案例，找出"当时如果多问一句"的那个关键节点
+- <strong>自测</strong>：从自己经历中选取一个流失客户，用四步分析法重写"如果能回到那次对话"</p>
+<hr />
+<h2 id="五-分册三-A-P4-6-绩优期-6-单元">五、分册三 · A·P4-6 绩优期（6 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：高净值人群的心理纵深 —— 到了这个阶段的代理人已经能处理标准客户，现在要攻克的是"复杂家庭、复杂决策、复杂情感"。读懂夹心层、创富一代的内心戏，是打开高客之门的关键。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>人情账本：为什么中国客户"认人"胜过"认产品"</td>
+<td>A1</td>
+<td>理解"关系本位"如何决定客户信任结构，能用关系经营建长期护城河</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>高客沟通中的弦外之音</td>
+<td>A2</td>
+<td>掌握高净值客户沟通中的"话中有话"解码能力（含资产隐私/家事禁忌/控制权敏感）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>夹心层的"孝顺账单"：临退天命</td>
+<td>A3</td>
+<td>读懂临退人群的财务焦虑（退休缺口/医疗准备/子女负担），能用"孝顺账单"框架引出规划话题</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>慈爱祖辈：健康焦虑与医疗决策博弈</td>
+<td>A3</td>
+<td>读懂慈爱祖辈群体的健康恐惧（怕拖累子女/怕失去尊严/怕医疗费超支），能做医疗规划对话</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>创富一代的"传"与"护"：家族本位决定传承决策</td>
+<td>A1+A3</td>
+<td>理解创富一代"传（交班）与护（守财）"的家族本位逻辑，能开启传承话题而不冒犯</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>阶段三：高客案例沙盘 —— 复杂家庭方案设计</td>
+<td>综合</td>
+<td>小组协作完成一例复杂家庭（多代际/多婚姻/跨境）的综合需求分析与方案设计</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U3-U5">课时螺旋（示例：U1 / U3 / U5）</h3>
+<p><strong>U1 人情账本</strong>
+- <strong>L1 记</strong>：关系本位模型三要素（熟人信任链 —— "谁介绍的比卖什么重要"；人情储蓄 —— "帮过忙的人不会坑我"；圈子认同 —— "和我一样的人在买"）
+- <strong>L2 懂</strong>：案例"同一款产品熟人推荐才买" —— 拆解人情账本的运作机制，理解为何高客圈层的"口碑传播力"远超广告
+- <strong>L3 用</strong>：设计个人关系经营 90 天计划（含 3 类触达动作：价值输出型 / 情感维系型 / 圈子拓展型）
+- <strong>L4 析</strong>：画出自己的"关系存折" —— 标注哪些关系在"储蓄"、哪些可以"取现"、哪些已透支需补救
+- <strong>自测</strong>：盘点当前前 10 大客户的关系来源分布，制定下一步关系深耕策略</p>
+<p><strong>U3 夹心层的"孝顺账单"</strong>
+- <strong>L1 记</strong>：夹心层典型结构（45-60岁/父母70+/子女未成年或刚就业）+ 三类医疗决策冲突（救老人还是保家庭积蓄/子女意见分歧/远程照护难题）
+- <strong>L2 懂</strong>：孝道驱动下的心理博弈 —— "先保父母"vs"先保自己"的矛盾不是自私，是责任感错位
+- <strong>L3 用</strong>：给定临退客户画像，用"孝顺账单"框架（父母的预期支出 + 自己的养老储备 + 子女的教育负担）做可视化呈现
+- <strong>自测</strong>：模拟一个夹心层家庭的面谈，产出保障优先级建议书</p>
+<p><strong>U5 创富一代的"传"与"护"</strong>
+- <strong>L1 记</strong>：创富一代"传与护"双重焦虑 —— 传（二代不愿接班/接班能力不足/家族分裂风险）+ 护（资产贬值/债务牵连/政策变化）
+- <strong>L2 懂</strong>：代际冲突案例 —— 父亲想留实体企业、儿子想做投资；父亲想传给儿子、女儿觉得不公平
+- <strong>L3 用</strong>：家族访谈演练 —— 用"传与护"框架引导传承对话（不直接提产品，先聊"您最放心不下的是什么？"）
+- <strong>L4 析</strong>：区分"可谈传承时机的信号"vs"时机未到的表现"
+- <strong>自测</strong>：写一份 15 分钟传承话题开场白 + 3 个递进式提问（由浅入深）</p>
+<hr />
+<h2 id="六-分册四-A-P7-9-高绩优-行业标杆-6-单元">六、分册四 · A·P7-9 高绩优·行业标杆（6 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：从洞察者到 <strong>风险管理意见领袖</strong> —— 行业标杆级的代理人不再只是"读懂客户"，而是能够"引领客户思考"。这一阶段的培训重点是方法论输出、思想领导力和家族财富顾问式的服务能力。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>家族财富顾问视角下的中国式传承</td>
+<td>A1</td>
+<td>以"家族财富顾问"身份重新审视中国式传承（家族本位/孝道/控制权），能设计传承对话框架</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>从卖保险的人到风险管理意见领袖</td>
+<td>A2</td>
+<td>能撰写行业观察文章 / 设计 TED 风格演讲，将个人洞察升级为可传播的方法论</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>创业新贵：资产保全与风险隔离</td>
+<td>A3</td>
+<td>读懂创业新贵的核心焦虑（企业连带风险/公私不分/税务合规），能做风险隔离对话</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>创富一代：代际冲突中的传承对话</td>
+<td>A3</td>
+<td>掌握创富一代家庭的代际冲突类型与调解策略，能主持"家庭会议"式的传承沟通</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>荣耀高堂：尊严养老与家族精神传承</td>
+<td>A3</td>
+<td>读懂荣耀高堂群体超越金钱的需求（尊严/精神遗产/家族故事），能做"非金融"层面的深度连接</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>阶段四终极考核：TED级案例路演 + 导师认证</td>
+<td>综合</td>
+<td>设计并讲授一门"A科方法论课"（20min TED风格），通过导师委员会认证</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U2-U4-U6">课时螺旋（示例：U2 / U4 / U6）</h3>
+<p><strong>U2 从卖保险的人到风险管理意见领袖</strong>
+- <strong>L1 记</strong>：意见领袖三要素（独特观点 / 可复制方法 / 传播表达）+ 代理人转型的三条路径（内容创作者/行业讲师/客户教练）
+- <strong>L2 懂</strong>：对标案例分析 —— 某标杆代理人如何从"业绩冠军"转型为"行业内公认的家庭风险管理专家"
+- <strong>L3 用</strong>：提炼个人方法论 —— 从自身经验中抽象出 1 套可命名、可复制的客户洞察方法
+- <strong>L4 析</strong>：评审同伴的方法论初稿，给出建设性反馈（"你的方法的独特性在哪？什么情况下会失效？"）
+- <strong>L5 评</strong>：选择 1 个行业热点议题（如"老龄化社会的家庭财务安全"），撰写 1500 字观察文章
+- <strong>L6 创</strong>：设计并录制一段 5 分钟 TED 风格演讲视频（"我是如何理解中国家庭的"）
+- <strong>自测</strong>：同伴互评打分（内容深度 / 表达感染力 / 方法可复制性），≥4.0分通过</p>
+<p><strong>U4 创富一代：代际冲突中的传承对话</strong>
+- <strong>L1 记</strong>：代际冲突四大类型（价值观差异/接班意愿分歧/分配公平争议/配偶意见对立）
+- <strong>L2 懂</strong>：真实案例拆解 —— 王总的传承困局（大女儿不愿接班/小儿子能力不足/妻子坚持平分/王总想留控制权）
+- <strong>L3 用</strong>：角色扮演 —— 分别扮演创富一代、配偶、子女、代理人四方，模拟一场"家庭会议"式的传承沟通
+- <strong>L4 析</strong>：总结"代理人作为中立协调者"的角色边界 —— 什么时候该说话、什么时候该沉默、什么时候该引入专业人士
+- <strong>L5 评</strong>：评价不同协调策略的风险与效果（"直接摊牌 vs 迂回引导 vs 引入第三方"）
+- <strong>自测</strong>：为案例中的王总家庭设计一套分步骤的传承沟通方案（3个月内完成初步共识）</p>
+<p><strong>U6 阶段四终极考核</strong>
+- <strong>形式一：TED 级路演</strong>（权重 60%）
+  - 选题范围：A 科任意方法论（底层基因/思维模式/困局洞察均可）
+  - 要求：20 分钟现场讲授 + 10 分钟答辩
+  - 评分维度：观点独特性(25%) / 方法可复制性(25%) / 表达感染力(25%) / 答辩应变(25%)
+- <strong>形式二：导师认证面试</strong>（权重 40%）
+  - 回答评审团 3 个随机问题（涵盖 A1/A2/A3 全部范围）
+  - 展示 1 份自行设计的教学工具（卡片/画布/清单/话术库等）
+- <strong>通过标准</strong>：两项均 ≥ 4.5 分，获得"A 科认证导师"资格，具备带教 P0-P3 新人资格</p>
+<hr />
+<h2 id="七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</h2>
+<table>
+<thead>
+<tr>
+<th>二级知识点</th>
+<th>P0（8单元中）</th>
+<th>P1-3（7单元中）</th>
+<th>P4-6（6单元中）</th>
+<th>P7-9（6单元中）</th>
+<th>合计覆盖单元数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1 底层基因</strong></td>
+<td>U1, U2, U7</td>
+<td>U1, U5</td>
+<td>U1, U5</td>
+<td>U1</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>A2 思维模式</strong></td>
+<td>U3, U4, U7</td>
+<td>U2, U5</td>
+<td>U2</td>
+<td>U2</td>
+<td><strong>7</strong></td>
+</tr>
+<tr>
+<td><strong>A3 困局与挑战</strong></td>
+<td>U5, U6</td>
+<td>U3, U4</td>
+<td>U3, U4</td>
+<td>U3, U4, U5</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td><strong>综合/结业</strong></td>
+<td>U8</td>
+<td>U7</td>
+<td>U6</td>
+<td>U6</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ A 科 <strong>27 单元</strong>全部分布在 4 个分册中，A1/A2/A3 三个二级知识点在每个阶段均有覆盖（<strong>无"暂无"</strong>），符合分P权威矩阵。
+✅ 各分册单元数量递减（8→7→6→6），符合"入门密→高阶精"的学习曲线规律。</p>
+</blockquote>
+<hr />
+<h2 id="八-版本说明">八、版本说明</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>变更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1（原始版）</td>
+<td>初版 27 单元设计</td>
+</tr>
+<tr>
+<td>v2（补强版）</td>
+<td>新增 A1/A2 标签定义；新增 5 个 A1 单元；合规清理（去录音）</td>
+</tr>
+<tr>
+<td><strong>v3（本版）</strong></td>
+<td><strong>对齐《A-E能力汇总_分P》权威文件</strong>：①恢复三层骨架总览原格式（分册/定位/单元数/知识点覆盖）；②恢复 U 序号；③维持 27 单元高颗粒度（非压缩为 12 课时）；④A3 九类人群严格按 P 阶段分组对应；⑤全部课时螺旋重写</td>
+</tr>
+</tbody>
+</table>
+<p><em>本文件为 A 科基准设计（v3 分P对齐版）。确认后将继续按同框架重建 B/C/D/E 四科。</em></p></div></div><div id="tab-b" class="tab-panel" style="display:none"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#B-科基准单元设计-整合版-分P-对齐版-v3">B 科基准单元设计（整合版 · 分P 对齐版 v3）</a></li><li class="toc-l2"><a href="#一-单元命名三原则">一、单元命名三原则</a></li><li class="toc-l2"><a href="#二-B-科三层骨架总览">二、B 科三层骨架总览</a></li><li class="toc-l2"><a href="#三-分册一-B-P0-年内新人-8-单元">三、分册一 · B·P0 年内新人（8 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U2-U5-U7">课时螺旋（示例：U2 / U5 / U7）</a></li><li class="toc-l2"><a href="#四-分册二-B-P1-3-转正期-4-单元">四、分册二 · B·P1-3 转正期（4 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U2-U4">课时螺旋（示例：U1 / U2 / U4）</a></li><li class="toc-l2"><a href="#五-分册三-B-P4-6-绩优期-4-单元">五、分册三 · B·P4-6 绩优期（4 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U3-U4">课时螺旋（示例：U1 / U3 / U4）</a></li><li class="toc-l2"><a href="#六-分册四-B-P7-9-高绩优-行业标杆-4-单元">六、分册四 · B·P7-9 高绩优·行业标杆（4 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U2-U4_1">课时螺旋（示例：U1 / U2 / U4）</a></li><li class="toc-l2"><a href="#七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</a></li><li class="toc-l2"><a href="#八-版本说明">八、版本说明</a></li></ul></div><h1 id="B-科基准单元设计-整合版-分P-对齐版-v3">B 科基准单元设计（整合版 · 分P 对齐版 v3）</h1>
+<blockquote>
+<p><strong>定位</strong>：B · 保险的意义与功用 ≈ <strong>数学课</strong>。
+学科核心素养：<strong>逻辑推理</strong>（从风险到产品的因果链）+ <strong>结构化思维</strong>（产品体系的逻辑框架）+ <strong>模型意识</strong>（保障-储备-养老-传承的需求模型）+ <strong>应用意识</strong>（把产品功能匹配到客户真实需求）</p>
+<p><strong>知识点体系</strong>：
+- <strong>B1 保险的基本原则</strong> — 只在 P0 学一次（P1-3 及以后"暂无"，基础原则一旦建立不需重复）
+- <strong>B2 寿险主要产品类型及功能</strong> — 四阶段螺旋式上升：
+  - P0 体系及<strong>保障需求</strong> → P1-3 <strong>储备需求</strong> → P4-6 <strong>养老/教育需求</strong> → P7-9 <strong>传承需求</strong>
+- <strong>B3 寿险产品货架全景</strong> — 只在 P0 学一次（产品体系认知）</p>
+<p><strong>对齐说明</strong>：B 科是"暂无"最多的科——B1、B3 在进阶阶段全部"暂无"，意味着这些分册<strong>不再重复开基础概念和货架认知单元</strong>；真正需要跨阶段螺旋展开的是 <strong>B2（产品类型及功能）</strong>。本版据此瘦身：删掉 B1/B3 在 P1-3 之后的重复单元，保留 B2 在每个阶段的深度展开。</p>
+</blockquote>
+<hr />
+<h2 id="一-单元命名三原则">一、单元命名三原则</h2>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>做法</th>
+<th>反例 → 正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>结构化</strong></td>
+<td>用"模型/框架/公式"式表达，体现数学逻辑</td>
+<td>"产品知识讲解" → <strong>"保额怎么算？别再拍脑袋"</strong></td>
+</tr>
+<tr>
+<td><strong>有类比</strong></td>
+<td>用生活化类比降低理解门槛</td>
+<td>"寿险产品分类" → <strong>"三张主力保单：重疾/医疗/意外怎么选"</strong></td>
+</tr>
+<tr>
+<td><strong>点价值</strong></td>
+<td>名字透出"学完能算/能比/能卖"</td>
+<td>"产品功能概述" → <strong>"保费杠杆：同样的钱怎么花最值"</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="二-B-科三层骨架总览">二、B 科三层骨架总览</h2>
+<table>
+<thead>
+<tr>
+<th>分册（学科 × 阶段）</th>
+<th>阶段定位</th>
+<th>单元数</th>
+<th>知识点覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B·P0 年内新人</strong></td>
+<td>入门：认识风险、理解产品、摸清货架——建立"风险→产品"的基础逻辑链</td>
+<td><strong>8</strong></td>
+<td>B1×3 · B2×2 · B3×3</td>
+</tr>
+<tr>
+<td><strong>B·P1-3 转正期</strong></td>
+<td>进阶：从保障到储备——能把"存钱需求"翻译成"确定性规划方案"</td>
+<td><strong>4</strong></td>
+<td>B2×3 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>B·P4-6 绩优期</strong></td>
+<td>深化：养老/教育需求——能做多目标组合设计（B2 螺旋第二阶）</td>
+<td><strong>4</strong></td>
+<td>B2×3 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>B·P7-9 高绩优·行业标杆</strong></td>
+<td>引领：传承需求——能用保险金信托等高阶工具做复杂家族方案（B2 螺旋第三阶）</td>
+<td><strong>4</strong></td>
+<td>B2×3 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>—</td>
+<td><strong>20</strong></td>
+<td>B1×3 · B2×11 · B3×3 · 综合×3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>与 v2 错误版的区别</strong>：v2 把 B1/B3 各算 1 个"单元"、B2 算 4 个"单元"，共 6 课时——这是错的。本版恢复 U 单元颗粒度：B1/B3 在 P0 各展开为多单元认知，B2 在四阶段各展开为 3 单元深度螺旋，总计 <strong>20 单元</strong>。</p>
+<p>课时螺旋采用 Bloom 六级（L1 记 → L2 懂 → L3 用 → L4 析 → L5 评 → L6 创）；B2 的螺旋轨迹为 L2（认知保障）→ L3（应用储备）→ L4（分析养老/教育组合）→ L5/L6（评价传承方案）。</p>
+</blockquote>
+<hr />
+<h2 id="三-分册一-B-P0-年内新人-8-单元">三、分册一 · B·P0 年内新人（8 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：建立"风险→产品→货架"的基础逻辑链。新人必须先把"为什么买保险"和"有哪些武器"搞清楚，这是后续所有销售动作的地基。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>人生有五种风险，每一种都有解法</td>
+<td>B1</td>
+<td>能准确说出五大风险类型（意外/健康/身故/长寿/财产）及对应的保障逻辑</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>保险的三大基本原则：为什么要这样设计</td>
+<td>B1</td>
+<td>能用大白话解释保险利益/损失补偿/近因三原则，回答客户"凭什么不赔"</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>八条标准应答：客户最常问的"为什么"</td>
+<td>B1</td>
+<td>掌握 8 个高频异议的标准应答（如"我有社保了""我还年轻"），现场能脱口而出</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>三张主力保单：重疾/医疗/意外怎么选</td>
+<td>B2</td>
+<td>能讲清重疾/医疗/意外三类保障型产品的功能边界与组合逻辑（保障需求认知）</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>保额怎么算？别再拍脑袋</td>
+<td>B2</td>
+<td>能用"收入倍数法/负债覆盖法"两类测算工具算出一个家庭的保障缺口</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>寿险产品货架全景：公司有哪些"武器"</td>
+<td>B3</td>
+<td>能说出公司产品体系的 4 大品类及其定位（保障/储蓄/养老/传承）</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>保费杠杆：同样的钱怎么花最值</td>
+<td>B3</td>
+<td>能对比同类产品的"保障杠杆率"，向客户说明性价比逻辑</td>
+</tr>
+<tr>
+<td>U8</td>
+<td>阶段一结业考：笔试 + 产品认知沙盘</td>
+<td>综合</td>
+<td>笔试（五大风险+三原则+货架全景）+ 沙盘（给定家庭画像选出 3 款产品并说明理由）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U2-U5-U7">课时螺旋（示例：U2 / U5 / U7）</h3>
+<p><strong>U2 保险的三大基本原则</strong>
+- <strong>L1 记</strong>：三原则名称与一句话定义——保险利益（"跟你有关系才保"）、损失补偿（"赔多少看损失多少"）、近因（"谁是导致结果的主因就赔谁"）
+- <strong>L2 懂</strong>：案例"丈夫给第三者买寿险被拒赔"——拆解保险利益原则如何保护合同有效性；案例"车祸后旧伤复发"——近因原则如何判定赔付
+- <strong>L3 用</strong>：角色扮演——客户问"我给我前妻买份保险行不行？"，用原则正确回应并引导合规方案
+- <strong>L4 析</strong>：对比"原则视角"与"客户视角"的差异，理解为什么客户常觉得"保险这不赔那不赔"
+- <strong>自测</strong>：写出 3 个"原则能帮你说服客户"的真实业务场景</p>
+<p><strong>U5 保额怎么算</strong>
+- <strong>L1 记</strong>：两类测算工具——收入倍数法（保额=年收入×10~15）+ 负债覆盖法（房贷+子女教育+父母赡养）
+- <strong>L2 懂</strong>：案例"30岁程序员年收入50万，房贷300万"——演示两种算法得出不同保额，理解"缺口视角"vs"收入视角"
+- <strong>L3 用</strong>：给定一份客户简案（年龄/收入/负债/家庭结构），独立完成保额测算表
+- <strong>L4 析</strong>：讨论"为什么客户总觉得自己保额够了但实际缺口巨大"
+- <strong>自测</strong>：给自己或一位朋友做一份真实保额测算，标注关键假设</p>
+<p><strong>U7 保费杠杆</strong>
+- <strong>L1 记</strong>：杠杆率公式 = 保额 ÷ 年保费；三类产品的典型杠杆区间（意外险&gt;医疗险&gt;重疾险）
+- <strong>L2 懂</strong>：案例"同样年缴1万，A产品保额50万 vs B产品保额30万"——拆解为什么杠杆不同（保障期限/责任范围/现金价值）
+- <strong>L3 用</strong>：给定客户预算，用杠杆率+需求匹配选出最优产品组合
+- <strong>自测</strong>：对比 2 款同类产品的杠杆率，写出推荐理由（不超 50 字）</p>
+<hr />
+<h2 id="四-分册二-B-P1-3-转正期-4-单元">四、分册二 · B·P1-3 转正期（4 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：从"保障"走向"储备"——转正后的代理人会遇到大量"我想存点钱但怕不安全"的客户，此时要能把"储蓄需求"翻译成"确定性规划方案"。<strong>B1/B3 在此阶段"暂无"，不再重复基础原则与货架认知。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>储备型需求识别：从"存钱"到"确定性规划"</td>
+<td>B2</td>
+<td>能识别客户"想攒钱"背后的真实意图（教育/婚嫁/安全感），对应到储备型产品（储备需求）</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>教育金/婚嫁金规划：时间杠杆怎么用</td>
+<td>B2</td>
+<td>能用"时间+复利"模型演示教育金/婚嫁金规划，讲清"越早越轻松"（储备需求）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>储蓄险 vs 银行理财：代理人的专业判断力</td>
+<td>B2</td>
+<td>能客观对比储蓄险与银行理财的适用边界，不贬低竞品、不乱承诺（储备需求）</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>阶段二实战：一张家庭资产检视表</td>
+<td>综合</td>
+<td>独立完成客户家庭资产结构分析，产出"保障+储备"双轨建议书</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U2-U4">课时螺旋（示例：U1 / U2 / U4）</h3>
+<p><strong>U1 储备型需求识别</strong>
+- <strong>L1 记</strong>：储备型需求三大场景（子女教育/婚嫁准备/家庭安全垫）+ 对应的产品功能标签
+- <strong>L2 懂</strong>：案例"客户说'我想存点钱给孩子'实为教育焦虑"——拆解"存钱"话术背后的真实意图
+- <strong>L3 用</strong>：角色扮演——客户说"我在余额宝里攒着呢"，用需求翻译话术引导到"确定性规划"
+- <strong>L4 析</strong>：对比"单纯储蓄"与"储蓄型保险"在确定性/流动性/收益性三维度的差异
+- <strong>自测</strong>：给 3 段客户访谈记录，标注各自的储备型需求类型与推荐方向</p>
+<p><strong>U2 教育金/婚嫁金规划</strong>
+- <strong>L1 记</strong>：时间杠杆模型——"每月存 X，N 年后变 Y"的复利演示框架；教育金"专款专用"原则
+- <strong>L2 懂</strong>：案例"现在每月存2000，18年后够不够孩子上大学"——演示缺口测算与产品匹配
+- <strong>L3 用</strong>：用公司教育金规划工具，为客户设定一份"不打折扣"的教育储备方案
+- <strong>L4 析</strong>：讨论"为什么家长愿意为教育存钱但不愿意为养老存钱"——心理账户的差异
+- <strong>自测</strong>：为一位 3 岁孩子的母亲设计 15 年教育金规划表（含假设与产出）</p>
+<p><strong>U4 阶段二实战</strong>
+- <strong>L3 用</strong>：抽取真实脱敏客户案例，完成家庭资产结构盘点（资产/负债/现金流/保障缺口）
+- <strong>L4 析</strong>：识别该家庭"保障不足"与"储备缺失"两个核心问题，排序优先级
+- <strong>L5 评</strong>：评价自己设计的"保障+储备"双轨建议书的完整性与说服力
+- <strong>自测</strong>：提交一份家庭资产检视报告 + 3 分钟口头方案讲解录音（脱敏）</p>
+<hr />
+<h2 id="五-分册三-B-P4-6-绩优期-4-单元">五、分册三 · B·P4-6 绩优期（4 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：养老/教育需求深化——到了绩优阶段，客户不再满足于"买个产品"，而是要"一套组合拳"。<strong>重点是多目标平衡：养老+教育如何同时规划而不互相挤占。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>养老需求深挖：长寿风险的解决方案</td>
+<td>B2</td>
+<td>能用"现金流缺口模型"讲清养老规划的必要性，匹配养老型产品（养老需求）</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>教育规划升级：不打折扣的"教育金防火墙"</td>
+<td>B2</td>
+<td>能设计"刚性支出防火墙"，确保教育金不被其他开支挪用（教育需求）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>养老+教育组合设计：多目标平衡术</td>
+<td>B2</td>
+<td>能在一个家庭预算内同时规划养老与教育，做出优先级与节奏安排</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>阶段三：跨产品组合设计沙盘</td>
+<td>综合</td>
+<td>小组协作完成一例"上有老下有小"家庭的养老+教育组合方案路演</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U3-U4">课时螺旋（示例：U1 / U3 / U4）</h3>
+<p><strong>U1 养老需求深挖</strong>
+- <strong>L1 记</strong>：长寿风险定义（"活太久比死太早更可怕"）+ 养老金替代率概念（目标替代率 70%）
+- <strong>L2 懂</strong>：案例"退休前月入2万退休后社保仅6000"——拆解现金流缺口如何随寿命延长放大
+- <strong>L3 用</strong>：用养老规划工具为客户测算"退休后每月缺口"，匹配养老年金产品
+- <strong>L4 析</strong>：对比"社保+企业年金+商业养老"三层体系的互补关系
+- <strong>自测</strong>：为一位 45 岁客户测算 60 岁退休后的月度现金流缺口</p>
+<p><strong>U3 养老+教育组合设计</strong>
+- <strong>L1 记</strong>：多目标平衡三原则（刚性优先/时间错峰/现金流分层）
+- <strong>L2 懂</strong>：案例"家庭年收入40万，既要养老又要教育"——演示预算切分逻辑
+- <strong>L3 用</strong>：给定家庭画像，独立产出"养老+教育"双目标组合方案（含产品与节奏）
+- <strong>L4 析</strong>：识别方案中的"资源挤占风险"并提出优化建议
+- <strong>自测</strong>：提交一份双目标方案，标注每个决策的取舍理由</p>
+<p><strong>U4 阶段三沙盘</strong>
+- <strong>L3 用</strong>：4人小组抽取"夹心层家庭"案例，分工完成需求分析→产品匹配→方案呈现
+- <strong>L4 析</strong>：小组互评——其他组的方案哪里比你组的更优/更弱
+- <strong>L5 评</strong>：导师点评方案的业务可行性（是否真能解决客户痛点）
+- <strong>自测</strong>：小组提交路演 PPT + 个人反思（"我在这次方案里最大的收获是…"）</p>
+<hr />
+<h2 id="六-分册四-B-P7-9-高绩优-行业标杆-4-单元">六、分册四 · B·P7-9 高绩优·行业标杆（4 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：传承需求——行业标杆级的代理人要能处理高客的"传与护"命题。<strong>核心工具升级为保险金信托等高阶组合，这是 B2 螺旋的最高阶。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>传承需求洞察：高客"传与护"的保险解法</td>
+<td>B2</td>
+<td>能识别高客传承痛点（控制权/代际冲突/税务），匹配寿险传承功能（传承需求）</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>保险金信托：保险+信托的传承组合拳</td>
+<td>B2</td>
+<td>能讲清保险金信托的运作逻辑与适用场景，协同信托专员设计方案</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>跨境/多代际传承：复杂家庭的方案设计</td>
+<td>B2</td>
+<td>能处理跨境资产、多婚姻、多代际家庭的复杂传承架构设计</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>阶段四终极考核：家族传承方案路演 + 导师认证</td>
+<td>综合</td>
+<td>设计并讲授一门"B2 传承方法论课"（20min）+ 通过导师委员会认证</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U2-U4_1">课时螺旋（示例：U1 / U2 / U4）</h3>
+<p><strong>U1 传承需求洞察</strong>
+- <strong>L1 记</strong>：高客传承四大痛点（控制权旁落/代际冲突/婚姻风险/税务合规）+ 寿险的"定向给付"功能
+- <strong>L2 懂</strong>：案例"创富一代想传企业但子女不愿接"——拆解传承对话的切入点（从"你想留什么"到"你怕失去什么"）
+- <strong>L3 用</strong>：角色扮演——用"传与护"框架引导一位创富一代客户开启传承话题
+- <strong>L4 析</strong>：区分"可谈传承时机的信号"vs"时机未到的表现"
+- <strong>L5 评</strong>：评价不同传承工具（遗嘱/保险/信托）的优劣与适用边界
+- <strong>自测</strong>：写一份 15 分钟传承话题开场白 + 3 个递进式提问</p>
+<p><strong>U2 保险金信托</strong>
+- <strong>L1 记</strong>：保险金信托定义（"保险赔付金进入信托按约定分配"）+ 三大核心优势（杠杆放大/专业管理/定向传承）
+- <strong>L2 懂</strong>：案例"1亿保额通过信托分三代发放"——演示信托如何解决"富不过三代"难题
+- <strong>L3 用</strong>：协同信托专员，为客户设计"保险+信托"基础架构（含受益人分配逻辑）
+- <strong>L4 析</strong>：识别哪些客户适合保险金信托（门槛/需求/家庭复杂度）
+- <strong>自测</strong>：为一位高客设计保险金信托的初步架构草图（脱敏）</p>
+<p><strong>U4 阶段四终极考核</strong>
+- <strong>形式一：传承方法论路演</strong>（权重 60%）
+  - 选题：B2 传承需求的任意方法论（洞察/信托/跨境均可）
+  - 要求：20 分钟现场讲授 + 10 分钟答辩
+  - 评分：观点独特性(25%) / 方法可复制性(25%) / 表达感染力(25%) / 答辩应变(25%)
+- <strong>形式二：导师认证面试</strong>（权重 40%）
+  - 回答评审团 3 个随机问题（涵盖 B1/B2/B3 全部范围，重点 B2 高阶）
+  - 展示 1 份自行设计的传承方案工具（画布/清单/话术库）
+- <strong>通过标准</strong>：两项均 ≥ 4.5 分，获得"B 科认证导师"资格</p>
+<hr />
+<h2 id="七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</h2>
+<table>
+<thead>
+<tr>
+<th>二级知识点</th>
+<th>P0</th>
+<th>P1-3</th>
+<th>P4-6</th>
+<th>P7-9</th>
+<th>合计单元数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>B1 保险基本原则</strong></td>
+<td>U1, U2, U3</td>
+<td><strong>暂无</strong></td>
+<td><strong>暂无</strong></td>
+<td><strong>暂无</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>B2 产品类型及功能</strong></td>
+<td>U4, U5（保障需求）</td>
+<td>U1, U2, U3（储备需求）</td>
+<td>U1, U2, U3（养老/教育需求）</td>
+<td>U1, U2, U3（传承需求）</td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td><strong>B3 产品货架全景</strong></td>
+<td>U6, U7</td>
+<td><strong>暂无</strong></td>
+<td><strong>暂无</strong></td>
+<td><strong>暂无</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>综合/结业</strong></td>
+<td>U8</td>
+<td>U4</td>
+<td>U4</td>
+<td>U4</td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ B 科 <strong>20 单元</strong>：B1/B3 仅在 P0 展开（基础原则与货架认知不需重复），B2 在四阶段螺旋式上升（保障→储备→养老教育→传承），每阶段 3 单元深度展开。
+✅ <strong>"暂无"处理合规</strong>：B1/B3 在 P1-3 之后的单元已全部删除，不再出现"学过的东西重复开课"的浪费。</p>
+</blockquote>
+<hr />
+<h2 id="八-版本说明">八、版本说明</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>变更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1（原始版）</td>
+<td>初版 23 单元设计</td>
+</tr>
+<tr>
+<td>v2（错误版）</td>
+<td>误将二级知识点当单元，压缩为 6 课时，B1/B3 按"全层级有"错误展开</td>
+</tr>
+<tr>
+<td><strong>v3（本版）</strong></td>
+<td><strong>对齐《A-E能力汇总_分P》</strong>：①恢复三层骨架总览原格式+U序号；②B1/B3 仅在 P0（删进阶阶段"暂无"对应单元）；③B2 四阶段螺旋保留 3 单元/阶深度展开；④总单元数 20（从 v2 的 6 修正回合理高颗粒度）</td>
+</tr>
+</tbody>
+</table>
+<p><em>本文件为 B 科基准设计（v3 分P对齐版）。确认后将继续按同框架重建 C/D/E 三科。</em></p></div></div><div id="tab-c" class="tab-panel" style="display:none"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#C-科基准单元设计-整合版-分P-对齐版-v3-C1-更新版">C 科基准单元设计（整合版 · 分P 对齐版 v3 / C1 更新版）</a></li><li class="toc-l2"><a href="#一-单元命名三原则">一、单元命名三原则</a></li><li class="toc-l2"><a href="#二-C-科三层骨架总览">二、C 科三层骨架总览</a></li><li class="toc-l2"><a href="#三-分册一-C-P0-年内新人-8-单元">三、分册一 · C·P0 年内新人（8 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U5-U7">课时螺旋（示例：U1 / U5 / U7）</a></li><li class="toc-l2"><a href="#四-分册二-C-P1-3-转正期-6-单元">四、分册二 · C·P1-3 转正期（6 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U2-U6">课时螺旋（示例：U1 / U2 / U6）</a></li><li class="toc-l2"><a href="#五-分册三-C-P4-6-绩优期-7-单元">五、分册三 · C·P4-6 绩优期（7 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U3-U6">课时螺旋（示例：U1 / U3 / U6）</a></li><li class="toc-l2"><a href="#六-分册四-C-P7-9-高绩优-行业标杆-6-单元">六、分册四 · C·P7-9 高绩优·行业标杆（6 单元）</a></li><li class="toc-l3"><a href="#课时螺旋-示例-U1-U4-U6">课时螺旋（示例：U1 / U4 / U6）</a></li><li class="toc-l2"><a href="#七-知识点覆盖校验-对齐更新文档">七、知识点覆盖校验（对齐更新文档）</a></li><li class="toc-l2"><a href="#八-版本说明">八、版本说明</a></li></ul></div><h1 id="C-科基准单元设计-整合版-分P-对齐版-v3-C1-更新版">C 科基准单元设计（整合版 · 分P 对齐版 v3 / C1 更新版）</h1>
+<blockquote>
+<p><strong>定位</strong>：C · 保险+解决方案 ≈ <strong>物理/化学（理科）</strong>。
+学科核心素养：<strong>探究实践</strong>（从客户真实问题出发设计方案）+ <strong>大单元设计</strong>（医养/综金/产服/销售流程四大模块的系统整合）+ <strong>模型建构</strong>（家庭财务模型/方案组合模型）+ <strong>科学论证</strong>（用数据和服务证据说服客户）</p>
+<p><strong>知识点体系</strong>（依据《A-E能力汇总_分P更新.md》，C1 已做分P更新）：
+- <strong>C1 医健养老服务全景</strong> — 四阶段全满（<strong>P1-3 由"暂无"更新为"有"</strong>）；其中"体系解读"做了分P规划：
+  - P0 体系解读（理解平安健康/医疗/养老板块实力）→ P1-3 体系解读（DRG政策/医保报销/个税基础）→ P4-6 体系解读（疾病预防/慢病管理/养老三支柱/养老照护）
+  - P0 安有医/安有护 → P4-6 就医通/臻享家医/居家 → P7-9 御享国医/康养/私董保健医/家办
+- <strong>C2 综合金融产品全景</strong> — 四阶段全满：P0 体系解读/财险 → P1-3 团险/银行/证券 → P4-6 保险金信托 → P7-9 家族信托
+- <strong>C3 产服方案设计</strong> — 四阶段全满：P0 四个百万/长储/养老守护(税优) → P1-3 财富2.0 → P4-6 旺旺成长/双金储备等 → P7-9 金额灵活养老/高保额传承
+- <strong>C4 专业化销售流程</strong> — 四阶段全满：P0 画图说保险/方案呈现/促成概念 → P1-3 方案讲解/促成动作 → P4-6 家庭结构图/购买信号 → P7-9 KYC</p>
+<p><strong>对齐说明</strong>：本版依据<strong>更新文档</strong>重建。核心变化是 <strong>C1 在 P1-3 从"暂无"变为"有"</strong>（体系解读：DRG政策/医保报销/个税基础），故 C 科 P1-3 分册须新增 C1 单元；同时 C1 的"体系解读"在 P0/P1-3/P4-6 呈现清晰的螺旋式上升（平安实力 → 宏观医疗体系 → 疾病预防与养老通识）。</p>
+</blockquote>
+<hr />
+<h2 id="一-单元命名三原则">一、单元命名三原则</h2>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>做法</th>
+<th>反例 → 正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>探究感</strong></td>
+<td>用"为什么/怎么运作/底层逻辑"式提问，体现理科探究</td>
+<td>"医养服务介绍" → <strong>"DRG 来了，客户的医疗账单变了什么"</strong></td>
+</tr>
+<tr>
+<td><strong>有证据</strong></td>
+<td>单元名带"数据/模型/清单"，透出可验证性</td>
+<td>"综合金融认知" → <strong>"一张家庭财务体检表：钱都去哪了"</strong></td>
+</tr>
+<tr>
+<td><strong>点价值</strong></td>
+<td>名字透出"学完能设计/能诊断/能说服"</td>
+<td>"销售流程训练" → <strong>"画图说保险：30 秒让客户看见自己的风险缺口"</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="二-C-科三层骨架总览">二、C 科三层骨架总览</h2>
+<table>
+<thead>
+<tr>
+<th>分册（学科 × 阶段）</th>
+<th>阶段定位</th>
+<th>单元数</th>
+<th>知识点覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C·P0 年内新人</strong></td>
+<td>入门：建立"医养+综金+方案+流程"四大模块的全局认知</td>
+<td><strong>8</strong></td>
+<td>C1×2 · C2×2 · C3×2 · C4×2</td>
+</tr>
+<tr>
+<td><strong>C·P1-3 转正期</strong></td>
+<td>进阶：从认知到应用——能讲清医疗体系逻辑、能做基础综金转介与方案呈现</td>
+<td><strong>6</strong></td>
+<td>C1×2（🆕新增）· C2×1 · C3×1 · C4×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>C·P4-6 绩优期</strong></td>
+<td>深化：高客医养方案——能把体系解读转化为服务竞争力</td>
+<td><strong>7</strong></td>
+<td>C1×3 · C2×1 · C3×1 · C4×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>C·P7-9 高绩优·行业标杆</strong></td>
+<td>引领：超高客综合解决方案——家办/家族信托/传承级方案设计</td>
+<td><strong>6</strong></td>
+<td>C1×2 · C2×1 · C3×1 · C4×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>—</td>
+<td><strong>27</strong></td>
+<td>C1×9 · C2×5 · C3×5 · C4×5 · 综合×3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>C1 更新影响</strong>：相比旧分P（C1 在 P1-3"暂无"、C 科总单元约 23），更新后 C1 四阶段全满，C 科总单元升至 <strong>27</strong>。其中 P1-3 分册因新增 C1（DRG/医保/个税体系解读）<strong>增加 2 个单元</strong>，P4-6 分册 C1 因"体系解读"拆出独立单元<strong>增加 1 个单元</strong>。</p>
+<p>课时螺旋采用 Bloom 六级（L1 记 → L2 懂 → L3 用 → L4 析 → L5 评 → L6 创）。</p>
+</blockquote>
+<hr />
+<h2 id="三-分册一-C-P0-年内新人-8-单元">三、分册一 · C·P0 年内新人（8 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：建立 C 科四大模块的全局认知框架——新人要知道"公司除了卖保险，还能给客户提供什么"（医养服务、综金产品、组合方案、专业流程）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>平安的"健康中国"版图：医养实力一眼看懂</td>
+<td>C1</td>
+<td>能说清平安健康/医疗/养老三大板块的定位与协同，用"实力背书"建立客户信任</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>安有医 / 安有护：客户用得上的服务清单</td>
+<td>C1</td>
+<td>能讲清安有医（线上医疗）/安有护（居家照护）的服务边界与适用场景</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>综合金融是什么：一个客户的多重需求入口</td>
+<td>C2</td>
+<td>能说清"保险+银行+证券+信托"的综金逻辑，识别转介时机</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>财险扫盲：车险/财产险怎么帮客户兜底</td>
+<td>C2</td>
+<td>能识别客户的财险需求并做基础转介（车/家/企业财产）</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>"四个百万"标准方案：新人的第一套武器</td>
+<td>C3</td>
+<td>能套用"四个百万"模板（百万医疗/重疾/意外/定寿）完成基础保障方案</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>长储与养老守护（税优版）：确定性规划入门</td>
+<td>C3</td>
+<td>能讲清长储产品逻辑与税优养老政策的客户价值</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>画图说保险：30 秒让客户看见风险缺口</td>
+<td>C4</td>
+<td>能在白板上画出"家庭风险地图"，让客户直观看见保障缺口</td>
+</tr>
+<tr>
+<td>U8</td>
+<td>方案呈现结构 + 促成概念：新人的第一场讲解</td>
+<td>C4</td>
+<td>能按"问题-方案-价值"三段式结构做 3 分钟方案讲解并自然引出促成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U5-U7">课时螺旋（示例：U1 / U5 / U7）</h3>
+<p><strong>U1 平安的"健康中国"版图</strong>
+- <strong>L1 记</strong>：平安三大板块名称与一句话定位——健康（医疗生态）/医疗（线上+线下）/养老（居家+社区+机构）
+- <strong>L2 懂</strong>：案例"客户质疑'保险公司凭什么做医疗'"——用"平安好医生/北大国际医院"等真实布局拆解实力背书逻辑
+- <strong>L3 用</strong>：角色扮演——客户说"你们就是卖保险的"，用版图图把话题升维到"一站式健康管家"
+- <strong>自测</strong>：画出平安医养生态图并标注 3 个可用于破冰的服务亮点</p>
+<p><strong>U5 "四个百万"标准方案</strong>
+- <strong>L1 记</strong>：四个百万定义——百万医疗（住院报销）/百万重疾（确诊给付）/百万意外（意外伤残）/百万定寿（身故责任）
+- <strong>L2 懂</strong>：案例"只买了重疾没买医疗，客户住院自费 20 万"——拆解保障不全的痛点
+- <strong>L3 用</strong>：给定年轻家庭画像，套用模板产出"四个百万"基础方案（含保额与预算）
+- <strong>L4 析</strong>：讨论"为什么四个百万是新人最容易讲清的组合"
+- <strong>自测</strong>：为一位 28 岁客户设计四个百万方案，标注每项的客户价值话术</p>
+<p><strong>U7 画图说保险</strong>
+- <strong>L1 记</strong>：家庭风险地图四要素（收入支柱/负债/医疗/长寿）+ 画图基本符号
+- <strong>L2 懂</strong>：案例"画完图客户自己说'我得加保'"——拆解视觉化如何降低决策门槛
+- <strong>L3 用</strong>：白板演练——给定一个家庭简案，3 分钟内画出风险地图并引导客户发现缺口
+- <strong>自测</strong>：录制一段 3 分钟画图讲解视频（脱敏），自评表达流畅度</p>
+<hr />
+<h2 id="四-分册二-C-P1-3-转正期-6-单元">四、分册二 · C·P1-3 转正期（6 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：从认知走向应用——转正后的代理人要能讲清"医疗体系为什么这样运作"，并把这个认知变成销售竞争力。<strong>本分册含 C1 更新后新增的 2 个单元（DRG/医保/个税体系解读）。</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>DRG 来了：客户的医疗账单正在怎么变</td>
+<td>C1 🆕</td>
+<td>能用大白话讲清 DRG 按病种付费逻辑，帮客户理解"为什么医保不够、商保要补"</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>个税基础：代理人的"税务语言"入门</td>
+<td>C1 🆕</td>
+<td>能讲清个税起征点/专项扣除/税优健康险政策，建立专业税务沟通力</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>团险 / 银行 / 证券：综金转介三板斧</td>
+<td>C2</td>
+<td>能识别团险/银行理财/证券客户的需求信号并做合规转介</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>财富 2.0 计划：从单品到组合</td>
+<td>C3</td>
+<td>能运用财富 2.0 框架做"保障+储蓄+养老"的组合方案设计</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>方案讲解 + 促成动作：把方案讲成成交</td>
+<td>C4</td>
+<td>能完整执行一次方案讲解（FAB 结构）并落地 3 个标准促成动作</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>阶段二实战：脱敏客户案例综合演练</td>
+<td>综合</td>
+<td>抽取真实脱敏案例，独立完成"医养认知+综金转介+方案呈现"全流程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U2-U6">课时螺旋（示例：U1 / U2 / U6）</h3>
+<p><strong>U1 DRG 来了</strong>
+- <strong>L1 记</strong>：DRG 定义（按疾病诊断相关分组付费）+ 三大变化（控费/透明/倒逼规范）
+- <strong>L2 懂</strong>：案例"同一手术，DRG 前后患者自付变化"——拆解为什么 DRG 下社保更"精打细算"、商保补位价值凸显
+- <strong>L3 用</strong>：用 DRG 逻辑向客户解释"为什么有了医保还要百万医疗"——形成一段标准话术
+- <strong>L4 析</strong>：对比 DRG 前后代理人的沟通重点变化（从"保什么"到"社保不够的部分谁来补"）
+- <strong>自测</strong>：写一段"DRG 时代，百万医疗为什么不可或缺"的客户沟通稿（150 字内）</p>
+<p><strong>U2 个税基础</strong>
+- <strong>L1 记</strong>：个税三要素——起征点 5000 / 专项附加扣除（子女教育/房贷/赡养老人等）/ 税优健康险抵扣政策
+- <strong>L2 懂</strong>：案例"月薪 2 万，算完专项扣除少缴多少税"——演示税务筹划的直观价值
+- <strong>L3 用</strong>：给客户做一份"个税节税清单"（含税优健康险/养老年金的政策提示）
+- <strong>L4 析</strong>：讨论"代理人懂税"如何提升专业信任度（不直接做税务筹划，但能对话）
+- <strong>自测</strong>：列出 3 个"客户提到税时你能接住"的高频场景与应答要点</p>
+<p><strong>U6 阶段二实战</strong>
+- <strong>L3 用</strong>：抽取脱敏客户案例（如"35 岁企业中层，有房贷有娃，担心DRG后医疗"），完成需求分析→医养认知传递→综金转介判断→方案呈现
+- <strong>L4 析</strong>：识别该案例中"医养认知"与"产品方案"的衔接点
+- <strong>L5 评</strong>：导师评价方案的业务完整度与客户体验流畅度
+- <strong>自测</strong>：提交案例综合演练报告 + 3 分钟讲解录音</p>
+<hr />
+<h2 id="五-分册三-C-P4-6-绩优期-7-单元">五、分册三 · C·P4-6 绩优期（7 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：高客医养方案——能把"体系解读"转化为服务竞争力。这一阶段的 C1 单元最多（3 个），因为高客最看重"你懂不懂医疗和养老的底层逻辑"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>疾病预防与慢病管理：代理人的"健康顾问"话术</td>
+<td>C1</td>
+<td>能讲清疾病预防/慢病管理要点，用健康话题建立高客粘性</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>养老三支柱 + 养老照护：养老通识一次讲清</td>
+<td>C1</td>
+<td>能讲清养老三支柱（社保/企业年金/个人养老金）与照护体系，引出养老规划</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>就医通 / 臻享家医 / 居家：高端医疗服务怎么用</td>
+<td>C1</td>
+<td>能匹配客户医疗需求到对应服务（绿色通道/私家医生/居家照护）</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>保险金信托：保险与信托的衔接点</td>
+<td>C2</td>
+<td>能讲清保险金信托运作逻辑与适用场景，协同信托专员设计方案</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>旺旺成长 / 双金储备 / 养老守护升级：组合方案设计</td>
+<td>C3</td>
+<td>能运用 P4-6 阶段多款产品（旺旺成长/双金/养老守护升级/少用多传/时间灵活退休）做组合</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>家庭结构图 + 识别购买信号：高客面谈技术</td>
+<td>C4</td>
+<td>能绘制复杂家庭结构图，实时识别购买信号并调整沟通策略</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>阶段三实战：高客医养综合方案沙盘</td>
+<td>综合</td>
+<td>小组协作完成一例高客（有医养+传承需求）的综合方案路演</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U3-U6">课时螺旋（示例：U1 / U3 / U6）</h3>
+<p><strong>U1 疾病预防与慢病管理</strong>
+- <strong>L1 记</strong>：慢病管理四要素（血压/血糖/血脂/体重）+ 预防医学"三级预防"概念
+- <strong>L2 懂</strong>：案例"客户父亲中风后每年花费 20 万"——拆解慢病管理的经济价值与情感价值
+- <strong>L3 用</strong>：用"健康风险前置管理"话术，把医养服务融入客户家庭健康规划
+- <strong>L4 析</strong>：对比"卖保险"与"做健康顾问"的客户信任差异
+- <strong>自测</strong>：为一位糖尿病家族史客户设计"健康+保障"双轨沟通提纲</p>
+<p><strong>U3 高端医疗服务匹配</strong>
+- <strong>L1 记</strong>：三服务定位——就医通（绿色通道/专家预约）/臻享家医（私家医生）/居家（上门照护）
+- <strong>L2 懂</strong>：案例"客户母亲癌症，靠就医通 3 天约到顶尖专家"——拆解服务如何转化为口碑
+- <strong>L3 用</strong>：给定高客家庭医疗需求，匹配最优服务组合并设计触达话术
+- <strong>L4 析</strong>：识别"哪些客户会为服务买单、哪些只为产品买单"
+- <strong>自测</strong>：为高客家庭绘制"医养服务需求-匹配"矩阵</p>
+<p><strong>U6 家庭结构图 + 购买信号</strong>
+- <strong>L1 记</strong>：家庭结构图绘制规范（三代关系/资产标注/风险点圈出）+ 5 类购买信号
+- <strong>L2 懂</strong>：案例"画出结构图后客户自己发现'遗产税风险'"——拆解可视化如何触发需求
+- <strong>L3 用</strong>：给定复杂家庭（再婚/多子女/跨境），绘制结构图并标注 3 个购买信号
+- <strong>L4 析</strong>：讨论"不同家庭结构对应的方案优先级差异"
+- <strong>自测</strong>：为指定案例绘制家庭结构图 + 写出对应的 3 个沟通切入点</p>
+<hr />
+<h2 id="六-分册四-C-P7-9-高绩优-行业标杆-6-单元">六、分册四 · C·P7-9 高绩优·行业标杆（6 单元）</h2>
+<blockquote>
+<p><strong>阶段目标</strong>：超高客综合解决方案——家办/家族信托/传承级方案设计。这一阶段的 C1 直接上"御享国医/康养/私董保健医/家办"等顶端服务，不再单独讲"体系解读"（基础认知已在前面阶段完成）。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能（一句话）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>御享国医 / 康养：顶端医疗资源的顾问式运用</td>
+<td>C1</td>
+<td>能讲清御享国医（名老中医）/康养（高端养老社区）的价值，服务超高客</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>私董保健医 / 家办：家族健康与财富的"双管家"</td>
+<td>C1</td>
+<td>能理解私董保健医与家族办公室的协同逻辑，做家族级服务对接</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>家族信托：超高客的传承架构核心</td>
+<td>C2</td>
+<td>能讲清家族信托的架构逻辑与适用场景，主导或协同设计传承方案</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>金额灵活养老 / 高保额传承计划：定制级方案</td>
+<td>C3</td>
+<td>能设计高保额、灵活领取的养老/传承组合方案，匹配超高客复杂需求</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>KYC 深度面谈：从信息收集到需求洞察</td>
+<td>C4</td>
+<td>能主持高客 KYC 深度面谈，从财务/家庭/价值观多维度洞察真实需求</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>阶段四终极考核：超高客综合方案路演 + 导师认证</td>
+<td>综合</td>
+<td>设计并讲授一门"C 科方法论课"（20min）+ 通过导师委员会认证</td>
+</tr>
+</tbody>
+</table>
+<h3 id="课时螺旋-示例-U1-U4-U6">课时螺旋（示例：U1 / U4 / U6）</h3>
+<p><strong>U1 御享国医 / 康养</strong>
+- <strong>L1 记</strong>：御享国医（名老中医资源/治未病）+ 康养（高端养老社区/候鸟式养老）的核心价值主张
+- <strong>L2 懂</strong>：案例"高客为父母选康养社区，顺带做了 2000 万传承规划"——拆解顶端服务如何打开传承话题
+- <strong>L3 用</strong>：为高客家庭设计"医养+传承"双轨服务方案，含资源对接路径
+- <strong>L4 析</strong>：识别顶端医养服务与保险方案的协同点
+- <strong>自测</strong>：撰写一份"高客家族医养服务建议书"要点（脱敏）</p>
+<p><strong>U4 金额灵活养老 / 高保额传承计划</strong>
+- <strong>L1 记</strong>：灵活养老三大设计维度（领取年龄/领取频率/保额可调）+ 高保额传承的产品组合逻辑
+- <strong>L2 懂</strong>：案例"企业主想传 5000 万但怕控制权旁落"——拆解保险+信托的传承架构
+- <strong>L3 用</strong>：为指定超高客设计一份"灵活养老+高保额传承"组合方案
+- <strong>L4 析</strong>：评价方案的税务效率/控制权安排/代际冲突缓冲能力
+- <strong>L5 评</strong>：对比 2 个传承方案的优劣，给出推荐意见
+- <strong>自测</strong>：提交一份超高客传承方案（含架构图与产品匹配）</p>
+<p><strong>U6 阶段四终极考核</strong>
+- <strong>形式一：C 科方法论路演</strong>（权重 60%）
+  - 选题：C 科任意模块（医养/综金/产服/流程）的方法论
+  - 要求：20 分钟现场讲授 + 10 分钟答辩
+  - 评分：观点独特性(25%) / 方法可复制性(25%) / 表达感染力(25%) / 答辩应变(25%)
+- <strong>形式二：导师认证面试</strong>（权重 40%）
+  - 回答评审团 3 个随机问题（涵盖 C1-C4 全部范围）
+  - 展示 1 份自行设计的方案工具（画布/清单/话术库）
+- <strong>通过标准</strong>：两项均 ≥ 4.5 分，获得"C 科认证导师"资格</p>
+<hr />
+<h2 id="七-知识点覆盖校验-对齐更新文档">七、知识点覆盖校验（对齐更新文档）</h2>
+<table>
+<thead>
+<tr>
+<th>二级知识点</th>
+<th>P0</th>
+<th>P1-3</th>
+<th>P4-6</th>
+<th>P7-9</th>
+<th>合计单元数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1 医健养老服务全景</strong></td>
+<td>U1, U2</td>
+<td><strong>U1, U2（🆕新增）</strong></td>
+<td>U1, U2, U3</td>
+<td>U1, U2</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td><strong>C2 综金产品全景</strong></td>
+<td>U3, U4</td>
+<td>U3</td>
+<td>U4</td>
+<td>U3</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>C3 产服方案设计</strong></td>
+<td>U5, U6</td>
+<td>U4</td>
+<td>U5</td>
+<td>U4</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>C4 销售流程</strong></td>
+<td>U7, U8</td>
+<td>U5</td>
+<td>U6</td>
+<td>U5</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>综合/结业</strong></td>
+<td>—</td>
+<td>U6</td>
+<td>U7</td>
+<td>U6</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ C 科 <strong>27 单元</strong>：C1-C4 四阶段全满（C1 已在更新文档中补全 P1-3）。
+✅ <strong>C1 "体系解读"螺旋清晰</strong>：P0 平安实力 → P1-3 DRG/医保/个税 → P4-6 疾病预防/慢病/养老三支柱 → P7-9 顶端服务（御享国医/家办），体现由浅入深的认知递进。
+✅ 对比旧分P（C1 在 P1-3 暂无、C 科约 23 单元），更新后 C1 全满、总单元升至 27，增量来自 C1 的 P1-3 与 P4-6 扩展。</p>
+</blockquote>
+<hr />
+<h2 id="八-版本说明">八、版本说明</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>变更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1（原始版）</td>
+<td>初版 23 单元设计（C1 在 P1-3 暂无）</td>
+</tr>
+<tr>
+<td>v2（错误版）</td>
+<td>误将二级知识点当单元，压缩为 15 课时</td>
+</tr>
+<tr>
+<td><strong>v3（本版）</strong></td>
+<td><strong>对齐《A-E能力汇总_分P更新.md》</strong>：①恢复三层骨架总览原格式+U序号；②<strong>C1 四阶段全满（P1-3 新增 DRG/医保/个税体系解读 2 单元）</strong>；③C1"体系解读"分P内容螺旋呈现；④总单元数 27（含 C1 更新增量）</td>
+</tr>
+</tbody>
+</table>
+<p><em>本文件为 C 科基准设计（v3 / C1更新版）。确认后将继续按同框架重建 D/E 两科。</em></p></div></div><div id="tab-d" class="tab-panel" style="display:none"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#D-科基准单元设计-整合版-分P-对齐版-v3">D 科基准单元设计（整合版 · 分P 对齐版 · v3）</a></li><li class="toc-l2"><a href="#客户经营-对标-化学-学科">客户经营 · 对标「化学」学科</a></li><li class="toc-l2"><a href="#一-D-科的化学学科身份说明-给领导看的-包装一致性">一、D 科的化学学科身份说明（给领导看的"包装一致性"）</a></li><li class="toc-l2"><a href="#二-D-科三层骨架总览">二、D 科三层骨架总览</a></li><li class="toc-l2"><a href="#三-分册一-D-P0-年内新人-U1-U7">三、分册一 · D·P0 年内新人（U1–U7）</a></li><li class="toc-l2"><a href="#四-分册二-D-P1-3-转正期-U1-U7">四、分册二 · D·P1-3 转正期（U1–U7）</a></li><li class="toc-l2"><a href="#五-分册三-D-P4-6-绩优期-U1-U7">五、分册三 · D·P4-6 绩优期（U1–U7）</a></li><li class="toc-l2"><a href="#六-分册四-D-P7-9-行业标杆-U1-U5-D3-暂无">六、分册四 · D·P7-9 行业标杆（U1–U5，D3 暂无）</a></li><li class="toc-l2"><a href="#七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</a></li><li class="toc-l2"><a href="#八-命名与合规说明">八、命名与合规说明</a></li></ul></div><h1 id="D-科基准单元设计-整合版-分P-对齐版-v3">D 科基准单元设计（整合版 · 分P 对齐版 · v3）</h1>
+<h2 id="客户经营-对标-化学-学科">客户经营 · 对标「化学」学科</h2>
+<blockquote>
+<p><strong>定位</strong>：D · 客户经营 ≈ 化学课。采用三层骨架（<strong>分册 → 单元 → 课时</strong>）：
+- <strong>分册</strong> = 学科 × 阶段（D·P0 / D·P1-3 / D·P4-6 / D·P7-9，共 4 册）
+- <strong>单元</strong> = 一个分册内围绕某个二级知识点展开的"教学模块"。<strong>一个二级知识点在一个分册里可以拆成多个 U 单元</strong>（如 D·P0 的 D1 拆成 U1 缘故 / U2 私域 / U3 首访 3 个单元），单元数由该分册需覆盖的知识点总量决定。
+- <strong>课时（L1–L6）</strong> = 每个 U 单元内部按 Bloom 六级（记→懂→用→析→评→创）组织的教学颗粒度。</p>
+<p><strong>学科对标</strong>：化学（科学观念 / 科学思维 / 探究实践 / 态度责任）——你明确认可"价值守恒 / 化学键 / 反应"这套隐喻有记忆点，故保留化学作为 D 的学科签名；但每个单元名都配一句大白话锚点，确保"看得懂、有吸引力"。
+<strong>知识点体系</strong>：D1 多渠道开拓新客 ｜ D2 客户服务深耕 ｜ D3 客户分层经营</p>
+<p><strong>对齐说明（关键差异）</strong>：分P 中 <strong>D3 在 P7-9 为"暂无"</strong>——客户分层成果在 D1（个人品牌）/ D2（个性化服务）中自然兑现，故 D·P7-9 分册不单列 D3 单元。</p>
+</blockquote>
+<hr />
+<h2 id="一-D-科的化学学科身份说明-给领导看的-包装一致性">一、D 科的化学学科身份说明（给领导看的"包装一致性"）</h2>
+<p>D 对标化学，<strong>你明确认可"价值守恒 / 化学键 / 反应"这套隐喻有记忆点</strong>，故本基准保留化学作为 D 的学科签名；但每个单元名都配一句大白话锚点，确保可懂。</p>
+<table>
+<thead>
+<tr>
+<th>化学概念</th>
+<th>在 D 科的对应</th>
+<th>落到哪个知识点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反应起始 / 创设条件</td>
+<td>开拓新客、启动信任</td>
+<td><strong>D1 多渠道开拓新客</strong></td>
+</tr>
+<tr>
+<td>反应条件 / 催化剂 / 平衡</td>
+<td>服务深耕、节奏把控、关键事件催化</td>
+<td><strong>D2 客户服务深耕</strong></td>
+</tr>
+<tr>
+<td>产物 / 提纯 / 分离</td>
+<td>客户分层、价值评估、关系提纯</td>
+<td><strong>D3 客户分层经营</strong></td>
+</tr>
+<tr>
+<td>质量守恒（核心价值隐喻）</td>
+<td>你给客户多少真实价值，客户回馈多少</td>
+<td><strong>贯穿 D1–D3</strong>（= "行善积德的大爱"）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>一句话给领导：<strong>"D 科不是教'怎么卖更多'，是教代理人像化学家做反应一样——创设条件让信任发生（D1）、调控过程让关系加深（D2）、提纯产物让价值沉淀（D3），并且相信价值守恒：你给客户的，终会回来。"</strong></p>
+</blockquote>
+<hr />
+<h2 id="二-D-科三层骨架总览">二、D 科三层骨架总览</h2>
+<blockquote>
+<p>单元数 = 该分册内 U 单元总数；知识点覆盖 = 该分册内各二级知识点对应的单元数组合。D3 在 P7-9 为"暂无"，故 D·P7-9 不含 D3 单元。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>分册（学科 × 阶段）</th>
+<th>阶段定位</th>
+<th>单元数</th>
+<th>知识点覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D·P0 年内新人</strong></td>
+<td>入门：建立客户经营基础动作（名单 / 私域 / 首访 / 三节一生 / 建档）</td>
+<td><strong>7</strong></td>
+<td>D1×3 · D2×2 · D3×2</td>
+</tr>
+<tr>
+<td><strong>D·P1-3 转正期</strong></td>
+<td>进阶：从单一开拓到系统化经营（转介绍 / 综金 / 保全 / 动态档案）</td>
+<td><strong>7</strong></td>
+<td>D1×3 · D2×2 · D3×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>D·P4-6 绩优期</strong></td>
+<td>深化：影响力与差异化经营（影响力中心 / IP / 差异化服务 / 价值评估）</td>
+<td><strong>7</strong></td>
+<td>D1×2 · D2×2 · D3×2 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>D·P7-9 行业标杆</strong></td>
+<td>引领：个人品牌与生态经营（跨行业 / 品牌引力 / 圈层）—— D3 暂无</td>
+<td><strong>5</strong></td>
+<td>D1×2 · D2×2 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>—</td>
+<td><strong>26</strong></td>
+<td>D1×10 · D2×8 · D3×5 · 综合×3</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>螺旋式上升说明</strong>：以 D1"开拓新客"为例，认知层级按 Bloom 递进——P0「画名单·启动私域」（L2 懂→L3 用）→ P1-3「转介绍·综金获客」（L3 用）→ P4-6「影响力中心·个人 IP」（L4 析）→ P7-9「跨行业·品牌引力」（L5 评）。同一能力主题，深度随阶段逐层加深，完全符合化学教材"螺旋式上升"编排原则。</p>
+</blockquote>
+<hr />
+<h2 id="三-分册一-D-P0-年内新人-U1-U7">三、分册一 · D·P0 年内新人（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>画出你的 100 人名单：缘故市场开拓</td>
+<td>D1·P0</td>
+<td>L2→L3</td>
+<td>用"100 人名单法"建立初始客户池，并标注关系亲疏与开发优先级</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>私域宣官启动：朋友圈与社群的"反应起始"</td>
+<td>D1·P0</td>
+<td>L2</td>
+<td>搭建个人私域阵地，输出首月内容日历（≥12 条）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>首访破冰：让信任反应启动</td>
+<td>D1·P0</td>
+<td>L3</td>
+<td>完成一次标准首访面谈，导师评"信任是否启动"</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>三节一生：用人生节点启动关系</td>
+<td>D2·P0</td>
+<td>L2</td>
+<td>用生日 / 节日 / 客户人生节点设计 3 次有效触达</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>日常关怀与情感账户</td>
+<td>D2·P0</td>
+<td>L2</td>
+<td>建立每周关怀动作清单，记录"情感账户"余额变化</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>建一张客户档案：反应监测表起点</td>
+<td>D3·P0</td>
+<td>L2</td>
+<td>建立基础客户档案（来源 / 画像 / 触点）至少 10 份</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>客户信息脱敏与合规管理</td>
+<td>D3·P0</td>
+<td>L1→L2</td>
+<td>掌握个人信息脱敏规则，档案合规归档（零违规）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U1 100 人名单 + U6 建客户档案）</strong></p>
+<ul>
+<li><strong>U1 画出你的 100 人名单</strong></li>
+<li>L1 记：背下"100 人名单法"的 6 类来源维度（亲友 / 同事 / 校友 / 邻里 / 兴趣圈 / 弱连接）</li>
+<li>L2 懂：用脱敏案例说明每类来源的客群质量与开发难度差异</li>
+<li>L3 用：在沙盘模拟中完成一份本人初始客户池清单，并标注 A/B/C 开发优先级</li>
+<li>L4 析：导师复盘，识别"假性缘故"（看似熟实则难开口）并给出突破策略</li>
+<li>（全程角色扮演，不使用真实客户录音）</li>
+<li><strong>U6 建一张客户档案</strong></li>
+<li>L1 记：档案三要素（来源 / 画像 / 触点）</li>
+<li>L2 懂：用脱敏案例说明"好档案"如何支撑后续经营（如生日提醒促成二次触达）</li>
+<li>L3 用：为本人初始客户池建立 10 份基础档案</li>
+<li>L4 析：对比两份档案，判断哪份更利于后续差异化经营</li>
+</ul>
+<hr />
+<h2 id="四-分册二-D-P1-3-转正期-U1-U7">四、分册二 · D·P1-3 转正期（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>自然开口要转介绍：三种时机</td>
+<td>D1·P1-3</td>
+<td>L3</td>
+<td>掌握 3 种转介绍开口方式，并完成 1 次真实（脱敏）实战</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>综金业务获客：银行 / 证券转介</td>
+<td>D1·P1-3</td>
+<td>L3</td>
+<td>识别综金需求客户，启动一次跨业务线转介流程</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>私域获客深化：内容获客与社群裂变</td>
+<td>D1·P1-3</td>
+<td>L3</td>
+<td>用专业内容吸引陌生客户主动添加，单月净增 ≥20 人</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>保全服务：把理赔 / 变更做成信任</td>
+<td>D2·P1-3</td>
+<td>L3</td>
+<td>独立完成一次保全服务，并获客户正向反馈记录</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>运营服务：高效响应建立专业感</td>
+<td>D2·P1-3</td>
+<td>L3</td>
+<td>建立服务响应 SOP，常规咨询 48 小时内闭环</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>动态客户档案：谁的"反应"还在持续</td>
+<td>D3·P1-3</td>
+<td>L3</td>
+<td>用互动频率 + 反馈质量判断关系状态并更新档案</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>客户经营周复盘 SOP（综合）</td>
+<td>综合</td>
+<td>L3</td>
+<td>建立个人每周客户经营复盘清单并连续执行 4 周</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U1 自然开口要转介绍）</strong></p>
+<ul>
+<li>L1 记：说出"自催化"原理——一次成功转介绍让获客反应自我加速</li>
+<li>L2 懂：用脱敏标杆案例拆解 3 种开口时机（服务后 / 成交后 / 节日关怀后）</li>
+<li>L3 用：在角色扮演中，对给定客户完成一次自然转介绍开口</li>
+<li>L4 析：导师复盘，分析哪种开口方式最不破坏关系</li>
+<li>L5 评：制定本人的"转介绍触发点清单"，自评覆盖率</li>
+</ul>
+<hr />
+<h2 id="五-分册三-D-P4-6-绩优期-U1-U7">五、分册三 · D·P4-6 绩优期（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>建影响力中心：关键人脉节点</td>
+<td>D1·P4-6</td>
+<td>L4</td>
+<td>识别并深度经营 3 位关键影响力中心，形成转介绍源</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>个人 IP 打造：专业内容输出</td>
+<td>D1·P4-6</td>
+<td>L4</td>
+<td>建立个人专业内容输出节奏（周更 ≥1 / 月更 ≥4）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>差异化服务：关键事件当催化剂</td>
+<td>D2·P4-6</td>
+<td>L4</td>
+<td>识别关键事件（婚育 / 置业 / 疾病），设计催化剂策略（雪中送炭，非利用）</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>客户活动策划与运营</td>
+<td>D2·P4-6</td>
+<td>L4</td>
+<td>独立策划并执行一场中型客户活动（≥20 人）</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>客户价值评估：ABC 分级</td>
+<td>D3·P4-6</td>
+<td>L4</td>
+<td>用三维矩阵给客户做 ABC 分级，差异化调控资源</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>资源倾斜策略与经营节奏</td>
+<td>D3·P4-6</td>
+<td>L4</td>
+<td>基于分级制定差异化资源投入计划与季度节奏</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>高客经营案例拆解（综合 · 脱敏）</td>
+<td>综合</td>
+<td>L4</td>
+<td>拆解 1 个高客经营标杆案例，提炼可复制打法</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U5 客户价值评估 ABC 分级）</strong></p>
+<ul>
+<li>L1 记：区分弱键（只成交一次）/ 中键（持续复购）/ 强键（主动转介绍）</li>
+<li>L2 懂：用脱敏案例评估一位核心客户的键合强度与价值层级</li>
+<li>L3 用：为 3 位弱键客户各设计一条加固计划</li>
+<li>L4 析：在小组研讨中，对比两份分级结果，识别"高价值低黏性"风险客户</li>
+<li>L5 评：评价本人的客户结构健康度，输出优化建议</li>
+<li>L6 创：设计一套适用于本人客群的分级评估工具表</li>
+</ul>
+<hr />
+<h2 id="六-分册四-D-P7-9-行业标杆-U1-U5-D3-暂无">六、分册四 · D·P7-9 行业标杆（U1–U5，D3 暂无）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>跨行业获客：异业联盟与圈层</td>
+<td>D1·P7-9</td>
+<td>L5</td>
+<td>建立跨行业获客联盟，形成稳定新客来源渠道</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>个人品牌引力：让新客主动找上门</td>
+<td>D1·P7-9</td>
+<td>L5</td>
+<td>打造个人品牌，实现被动获客（月均转介绍 ≥5）</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>个性化服务：从主动提纯到好评可见</td>
+<td>D2·P7-9</td>
+<td>L5</td>
+<td>让客户满意以可见方式呈现（好评 / 见证 / 故事）</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>客户圈层运营与私享活动</td>
+<td>D2·P7-9</td>
+<td>L5</td>
+<td>运营高端客户圈层，策划并执行私享活动</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>客户生态网络年度运营规划（综合）</td>
+<td>综合</td>
+<td>L5</td>
+<td>规划本人"客户生态网络"年度运营节奏与里程碑</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：D·P7-9 中 <strong>D3 为"暂无"</strong>（P0–P6 已学），客户分层成果在 U2（个人品牌引力）/ U3（个性化服务提纯）中自然兑现，不单列单元。</p>
+</blockquote>
+<p><strong>课时螺旋示例（U2 个人品牌引力）</strong></p>
+<ul>
+<li>L1 记：说出"多体反应"——客户间连接产生网络效应</li>
+<li>L2 懂：用脱敏案例拆解一个客户圈层经营的成功打法</li>
+<li>L3 用：设计一场客户活动，让参会客户之间自然连接</li>
+<li>L4 析：复盘活动，识别哪类客户是"连接枢纽"</li>
+<li>L5 评：评价本人品牌引力现状，定位最需补强的环节</li>
+<li>L6 创：规划本人的"客户生态网络"年度运营节奏</li>
+</ul>
+<hr />
+<h2 id="七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</h2>
+<table>
+<thead>
+<tr>
+<th>单元归属</th>
+<th>P0</th>
+<th>P1-3</th>
+<th>P4-6</th>
+<th>P7-9</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1 多渠道开拓新客</strong></td>
+<td>U1·U2·U3</td>
+<td>U1·U2·U3</td>
+<td>U1·U2</td>
+<td>U1·U2</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>D2 客户服务深耕</strong></td>
+<td>U4·U5</td>
+<td>U4·U5</td>
+<td>U3·U4</td>
+<td>U3·U4</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>D3 客户分层经营</strong></td>
+<td>U6·U7</td>
+<td>U6</td>
+<td>U5·U6</td>
+<td>—（暂无）</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td><strong>综合</strong></td>
+<td>—</td>
+<td>U7</td>
+<td>U7</td>
+<td>U5</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>分册合计</strong></td>
+<td><strong>7</strong></td>
+<td><strong>7</strong></td>
+<td><strong>7</strong></td>
+<td><strong>5</strong></td>
+<td><strong>26</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ D 科共 <strong>26 个 U 单元</strong>，与分P 完全一致：D1 / D2 四阶段齐满；D3 在 P7-9 为"暂无"，正确删除对应单元（分层成果融入 D1 / D2 的高阶经营动作）。</p>
+</blockquote>
+<hr />
+<h2 id="八-命名与合规说明">八、命名与合规说明</h2>
+<ol>
+<li><strong>化学签名 + 大白话锚点</strong>（与 A/B/C 一致的"看得懂、有吸引力"原则，D 保留化学隐喻作学科签名）：隐喻负责记忆点（反应 / 催化剂 / 化学键 / 守恒），大白话负责可懂（首访流程 / 转介绍 / 客户分级 / 口碑）。每个单元的"核心技能"列都写了<strong>可观测行为</strong>，满足"每个化学类比必须补一句可观测行为"的防玄学规则。</li>
+<li><strong>合规红线</strong>：全文不使用真实客户录音；案例单元用"脱敏教学案例 / 沙盘模拟 / 角色扮演"；要求学员提交的档案 / 监测表，明确标注"基于本人客户管理数据（已脱敏个人信息）"，与 A/B/C 同一合规标准。</li>
+<li><strong>素材融合来源</strong>：早期单元总览（化学隐喻骨架）→ 名录 A/B（"100 人名单法""情感账户""客户活动策划"等颗粒度）。精华内容已重映射至上述 26 个 U 单元。</li>
+</ol>
+<p><em>本文件为 D 科基准（分P 对齐版 · v3），与 A/B/C 科同框架。E 科待续。</em></p></div></div><div id="tab-e" class="tab-panel" style="display:none"><div class="doc-content"><div class="toc"><div class="toc-title">📑 本页目录</div><ul><li class="toc-l1"><a href="#E-科基准单元设计-整合版-分P-对齐版-v3">E 科基准单元设计（整合版 · 分P 对齐版 · v3）</a></li><li class="toc-l2"><a href="#通用能力-对标-道德与法治">通用能力 · 对标「道德与法治」</a></li><li class="toc-l2"><a href="#一-E-科的道法学科身份说明-给领导看的-包装一致性">一、E 科的道法学科身份说明（给领导看的"包装一致性"）</a></li><li class="toc-l2"><a href="#二-E-科三层骨架总览">二、E 科三层骨架总览</a></li><li class="toc-l2"><a href="#三-分册一-E-P0-年内新人-U1-U7">三、分册一 · E·P0 年内新人（U1–U7）</a></li><li class="toc-l2"><a href="#四-分册二-E-P1-3-转正期-U1-U7">四、分册二 · E·P1-3 转正期（U1–U7）</a></li><li class="toc-l2"><a href="#五-分册三-E-P4-6-绩优期-U1-U7">五、分册三 · E·P4-6 绩优期（U1–U7）</a></li><li class="toc-l2"><a href="#六-分册四-E-P7-9-行业标杆-U1-U7">六、分册四 · E·P7-9 行业标杆（U1–U7）</a></li><li class="toc-l2"><a href="#七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</a></li><li class="toc-l2"><a href="#八-命名与合规说明">八、命名与合规说明</a></li></ul></div><h1 id="E-科基准单元设计-整合版-分P-对齐版-v3">E 科基准单元设计（整合版 · 分P 对齐版 · v3）</h1>
+<h2 id="通用能力-对标-道德与法治">通用能力 · 对标「道德与法治」</h2>
+<blockquote>
+<p><strong>定位</strong>：E · 通用能力 ≈ 道德与法治（道法）。采用三层骨架（<strong>分册 → 单元 → 课时</strong>）：
+- <strong>分册</strong> = 学科 × 阶段（E·P0 / E·P1-3 / E·P4-6 / E·P7-9，共 4 册）
+- <strong>单元</strong> = 一个分册内围绕某个二级知识点展开的"教学模块"。<strong>一个二级知识点在一个分册里可以拆成多个 U 单元</strong>（如 E·P0 的 E1 拆成 U1 角色责任 / U2 达钻节奏 2 个单元）。
+- <strong>课时（L1–L6）</strong> = 每个 U 单元内部按 Bloom 六级（记→懂→用→析→评→创）组织的教学颗粒度。</p>
+<p><strong>学科对标</strong>：道德与法治（道法）。<strong>五大核心素养落点</strong>：政治认同（价值总纲）· 道德修养 · 法治观念 · 健全人格 · 责任意识。
+<strong>设计定位</strong>：E 是贯穿 A–D 四门"学科"的<strong>价值行为底座</strong>——它不教具体产品，而是决定代理人"往哪使力、能否长久、会不会翻车"。对标道法，正是因为它回答的是"做一个什么样的保险人"这个底层问题。</p>
+<p><strong>知识点体系</strong>：E1 目标管理 ｜ E2 标准化展业习惯 ｜ E3 长期主义与狼性自驱 ｜ E4 AI 赋能销售 ｜ E5 合规经营与消费者保护</p>
+<p><strong>对齐说明（关键差异）</strong>：分P 中 E 科五个单元在四个阶段<strong>全满</strong>（无"暂无"），故 E·P0～P7-9 每册均为 7 个 U 单元，共 <strong>28 单元</strong>。</p>
+</blockquote>
+<hr />
+<h2 id="一-E-科的道法学科身份说明-给领导看的-包装一致性">一、E 科的道法学科身份说明（给领导看的"包装一致性"）</h2>
+<p>E 对标道德与法治。把五个通用能力知识点映射到道法五大核心素养，让领导一眼看懂"为什么通用能力要讲道法"：</p>
+<table>
+<thead>
+<tr>
+<th>知识点</th>
+<th>对标道法核心素养</th>
+<th>在 E 科中的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1 目标管理</strong></td>
+<td>责任意识</td>
+<td>主动担责驱动目标，把业绩责任拆成可执行的行动</td>
+</tr>
+<tr>
+<td><strong>E2 标准化展业习惯</strong></td>
+<td>道德修养</td>
+<td>诚信自律成自然，把好习惯练成"不用想就做对"</td>
+</tr>
+<tr>
+<td><strong>E3 长期主义与狼性自驱</strong></td>
+<td>健全人格</td>
+<td>坚韧自驱、抗压不崩，从"要我干"到"我要干"</td>
+</tr>
+<tr>
+<td><strong>E4 AI 赋能销售</strong></td>
+<td>法治观念 + 道德修养（数字延伸）</td>
+<td>在合规与伦理边界内善用科技，AI 是放大器但不能放大违规</td>
+</tr>
+<tr>
+<td><strong>E5 合规经营与消费者保护</strong></td>
+<td>法治观念（直接命中）</td>
+<td>知红线、守底线，对客户、对公司、对自己负责</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>政治认同</strong>作为价值总纲，贯穿 E1–E5：认同"保险是向善的事业"，是责任感与长期主义的根。一句话给领导：<strong>"E 科不是教'打鸡血'，是教代理人像道法课本里的人一样——有责任（E1）、有修养（E2）、有健全人格（E3）、敬畏规则（E5）、并善用新工具而不越界（E4），最终成为一个长期主义的、可信的保险人。"</strong></p>
+</blockquote>
+<hr />
+<h2 id="二-E-科三层骨架总览">二、E 科三层骨架总览</h2>
+<blockquote>
+<p>单元数 = 该分册内 U 单元总数；知识点覆盖 = 该分册内各二级知识点对应的单元数组合。E 科四阶段全满，无"暂无"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>分册（学科 × 阶段）</th>
+<th>阶段定位</th>
+<th>单元数</th>
+<th>知识点覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E·P0 年内新人</strong></td>
+<td>入门：建立价值行为底座（责任 / 习惯 / 自驱 / AI / 合规）</td>
+<td><strong>7</strong></td>
+<td>E1×2 · E2×1 · E3×1 · E4×1 · E5×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>E·P1-3 转正期</strong></td>
+<td>进阶：从新人动作到持续达钻的自律体系</td>
+<td><strong>7</strong></td>
+<td>E1×2 · E2×1 · E3×1 · E4×1 · E5×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>E·P4-6 绩优期</strong></td>
+<td>深化：带人带组、知识管理、复杂合规判断</td>
+<td><strong>7</strong></td>
+<td>E1×2 · E2×1 · E3×1 · E4×1 · E5×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>E·P7-9 行业标杆</strong></td>
+<td>引领：经验萃取、智能向善、长期品牌</td>
+<td><strong>7</strong></td>
+<td>E1×2 · E2×1 · E3×1 · E4×1 · E5×1 · 综合×1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>—</td>
+<td><strong>28</strong></td>
+<td>E1×8 · E2×4 · E3×4 · E4×4 · E5×4 · 综合×4</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>螺旋式上升说明</strong>：以 E5"合规"为例，认知层级按 Bloom 递进——P0「5 条红线碰不得」（L2 懂→L3 用）→ P1-3「把规矩变成肌肉记忆」（L3 用→L4 析）→ P4-6「复杂场景做正确的事」（L4 析→L5 评）→ P7-9「客户交接 + 必然成功收口」（L5 评→L6 创）。同一能力主题，深度随阶段逐层加深，完全符合道法教材"螺旋式上升"编排原则。</p>
+</blockquote>
+<hr />
+<h2 id="三-分册一-E-P0-年内新人-U1-U7">三、分册一 · E·P0 年内新人（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>这份工作对客户负什么责 + 转正目标</td>
+<td>E1·P0</td>
+<td>L2→L3</td>
+<td>说清"顾问"责任内涵，明确转正目标与考核标准</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>达钻节奏：把大目标拆成跳一跳够得着</td>
+<td>E1·P0</td>
+<td>L2→L3</td>
+<td>用 SMART 把转正 / 达钻目标拆成周可执行动作</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>每天 3 件事 + 每天 30 分钟学习</td>
+<td>E2·P0</td>
+<td>L2→L3</td>
+<td>掌握"每日 3 件事"工作法 + 建立学习习惯与标准笔记法</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>找到干这行的"为什么" + 被拒绝是常态</td>
+<td>E3·P0</td>
+<td>L2→L3</td>
+<td>用"个人使命三问"找内驱，建立"拒绝 = 筛选"心态</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>用对工具：企微标签合规 + AI 话术入门</td>
+<td>E4·P0</td>
+<td>L2→L3</td>
+<td>会用企微做客户标签（合规），用 AI 优化基础话术</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>合规第一课：这 5 条红线碰不得</td>
+<td>E5·P0</td>
+<td>L2→L3</td>
+<td>准确说出 5 条核心合规红线及后果——守住底线才能长久</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>新人 90 天启动地图（综合）</td>
+<td>综合</td>
+<td>L2→L3</td>
+<td>建立个人 90 天成长地图，串起 E1–E5 入门动作</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U6 合规第一课：5 条红线）</strong></p>
+<ul>
+<li>L1 记：5 条红线名称与对应后果（如"误导销售""代签名""飞单"等）</li>
+<li>L2 懂：脱敏违规案例复盘——因一个小动作丢执照的真实代价</li>
+<li>L3 用：沙盘模拟——客户诱导你"变通"，你如何守住底线</li>
+<li>L4 析：对照红线清单，自查本人当前工作流里的合规漏洞</li>
+<li>（全程使用脱敏教学案例 / 沙盘模拟，不使用真实客户录音）</li>
+</ul>
+<hr />
+<h2 id="四-分册二-E-P1-3-转正期-U1-U7">四、分册二 · E·P1-3 转正期（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>周 / 月目标闭环：把责任拆成动作</td>
+<td>E1·P1-3</td>
+<td>L3</td>
+<td>用 SMART 把业绩责任拆成周 / 月可执行动作并复盘</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>目标复盘与动态调整</td>
+<td>E1·P1-3</td>
+<td>L3</td>
+<td>建立周复盘机制，根据数据动态调整目标路径</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>黄金时间 + 碎片时间 + 自律执行力</td>
+<td>E2·P1-3</td>
+<td>L3</td>
+<td>识别个人黄金时段做高价值动作，用"承诺公开 + 最小启动"把计划变动作</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>情绪与压力管理：让勤奋可持续</td>
+<td>E3·P1-3</td>
+<td>L3</td>
+<td>建立个人压力识别与调节清单，避免 burnout</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>AI 辅助展业：话术优化与方案生成，守好边界</td>
+<td>E4·P1-3</td>
+<td>L3</td>
+<td>用 AI 优化话术 / 生成方案草稿，但核验数据合规、不替客户做决定</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>合规从红线到日常：把规矩变成肌肉记忆</td>
+<td>E5·P1-3</td>
+<td>L3→L4</td>
+<td>把 5 条红线落到每日动作清单，做到"不假思索也对"</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>转正后第一个达钻周期实战（综合）</td>
+<td>综合</td>
+<td>L3</td>
+<td>完成一个完整达钻周期，产出个人达钻复盘报告</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U6 合规肌肉记忆）</strong></p>
+<ul>
+<li>L1 记：记住 5 条红线对应的日常动作（红线→动作对照表）</li>
+<li>L2 懂：理解"为什么这条红线会出事"（脱敏违规案例复盘）</li>
+<li>L3 用：在模拟场景中做出合规选择</li>
+<li>L4 析：自查本周工作流里的合规漏洞，提交个人合规自检表（基于脱敏工作流）</li>
+</ul>
+<hr />
+<h2 id="五-分册三-E-P4-6-绩优期-U1-U7">五、分册三 · E·P4-6 绩优期（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>带新人带小组：目标共识 + 过程追踪 + 个体激励</td>
+<td>E1·P4-6</td>
+<td>L4</td>
+<td>用"共识目标→追踪过程→因人激励"带团队，责任从个人扩到集体</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>高绩优目标体系：从个人到团队</td>
+<td>E1·P4-6</td>
+<td>L4</td>
+<td>建立团队目标拆解与追踪体系</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>知识管理体系：需要时找得到</td>
+<td>E2·P4-6</td>
+<td>L4</td>
+<td>建个人知识库（收集→分类→调用），专业可信赖</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>内在激励：高客沟通 + 教是最好的学 + 多重压力</td>
+<td>E3·P4-6</td>
+<td>L4→L5</td>
+<td>平等专业沟通 + "讲—示—练—评"4 步带教 + 责任矩阵排序</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>AI 辅助客户分析：在合规边界内用智能增效</td>
+<td>E4·P4-6</td>
+<td>L4</td>
+<td>用 AI 做客户需求初筛 / 信息整理，但敏感数据脱敏、结论人工复核</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>复杂场景专业判断：做正确的事</td>
+<td>E5·P4-6</td>
+<td>L4→L5</td>
+<td>在多利益方博弈中做合规且利他的决策（如多子女争保额）</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>绩优期个人品牌与口碑经营（综合）</td>
+<td>综合</td>
+<td>L4</td>
+<td>建立个人专业口碑运营动作清单</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U6 复杂场景判断）</strong></p>
+<ul>
+<li>L1 记：列出常见多利益方冲突场景与合规底线</li>
+<li>L2 懂：脱敏案例复盘"顾此失彼"的代价</li>
+<li>L3 用：沙盘模拟——给定冲突场景做出合规且利他决策</li>
+<li>L4 析：导师复盘决策的权衡逻辑</li>
+<li>L5 评：评价方案对客户 / 公司 / 自己的长期影响</li>
+</ul>
+<hr />
+<h2 id="六-分册四-E-P7-9-行业标杆-U1-U7">六、分册四 · E·P7-9 行业标杆（U1–U7）</h2>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>单元名称</th>
+<th>归属</th>
+<th>Bloom</th>
+<th>核心技能（一句话 / 可观测行为）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>经验萃取与课程开发：把聪明变成系统</td>
+<td>E1·P7-9</td>
+<td>L5→L6</td>
+<td>把个人方法论开发成标准课程，让责任可传承</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>标杆目标与行业影响力</td>
+<td>E1·P7-9</td>
+<td>L5→L6</td>
+<td>设定行业标杆目标，建立个人行业影响力计划</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>持续聪明的学习系统 + 带教习惯传承</td>
+<td>E2·P7-9</td>
+<td>L5→L6</td>
+<td>建"主题式 + 输出式 + 社群式"终身学习系统，专业不老化</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>行业影响力与保险公益：大爱的社会表达</td>
+<td>E3·P7-9</td>
+<td>L6</td>
+<td>用专业参与公益 / 科普，让"向善"从个人走向社会</td>
+</tr>
+<tr>
+<td>U5</td>
+<td>智能向善：用专业内容建立 AI 工作标准</td>
+<td>E4·P7-9</td>
+<td>L5→L6</td>
+<td>评测选型 AI 工具，带领团队建立 AI 工作标准</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>客户关系交接 + 必然成功收口</td>
+<td>E5·P7-9</td>
+<td>L5→L6</td>
+<td>设计客户交接方案确保权益不落空，串起 E1–E5 理解"走正道"为何必然成功</td>
+</tr>
+<tr>
+<td>U7</td>
+<td>长期主义承诺书：我的价值宣言（综合）</td>
+<td>综合</td>
+<td>L6</td>
+<td>写一份面向团队 / 客户的个人长期主义价值宣言</td>
+</tr>
+</tbody>
+</table>
+<p><strong>课时螺旋示例（U6 必然成功收口）</strong></p>
+<ul>
+<li>L4 析：回顾个人四阶段的责任 / 习惯 / 自驱 / 合规轨迹，画成长曲线标注关键转折</li>
+<li>L5 评：评价"走正道"与"走捷径"的长期代价差（脱敏对比案例辩论）</li>
+<li>L6 创：写一份自己的"长期主义承诺书"（面向团队 / 客户的个人价值宣言）</li>
+</ul>
+<hr />
+<h2 id="七-知识点覆盖校验-对齐分P">七、知识点覆盖校验（对齐分P）</h2>
+<table>
+<thead>
+<tr>
+<th>单元归属</th>
+<th>P0</th>
+<th>P1-3</th>
+<th>P4-6</th>
+<th>P7-9</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E1 目标管理</strong></td>
+<td>U1·U2</td>
+<td>U1·U2</td>
+<td>U1·U2</td>
+<td>U1·U2</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>E2 标准化展业习惯</strong></td>
+<td>U3</td>
+<td>U3</td>
+<td>U3</td>
+<td>U3</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>E3 长期主义与狼性自驱</strong></td>
+<td>U4</td>
+<td>U4</td>
+<td>U4</td>
+<td>U4</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>E4 AI 赋能销售</strong></td>
+<td>U5</td>
+<td>U5</td>
+<td>U5</td>
+<td>U5</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>E5 合规经营与消费者保护</strong></td>
+<td>U6</td>
+<td>U6</td>
+<td>U6</td>
+<td>U6</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>综合</strong></td>
+<td>U7</td>
+<td>U7</td>
+<td>U7</td>
+<td>U7</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>分册合计</strong></td>
+<td><strong>7</strong></td>
+<td><strong>7</strong></td>
+<td><strong>7</strong></td>
+<td><strong>7</strong></td>
+<td><strong>28</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ E 科共 <strong>28 个 U 单元</strong>，与分P 完全一致：E1–E5 四阶段齐满，无"暂无"、无悬空。政治认同作为价值总纲贯穿 E1–E5。</p>
+</blockquote>
+<hr />
+<h2 id="八-命名与合规说明">八、命名与合规说明</h2>
+<ol>
+<li><strong>道法视角统一</strong>：所有单元名与核心技能，均落位于"做一个负责任的、自律的、长期的、合规的保险人"这一道法叙事。道法五素养映射（E1 责任 / E2 道德 / E3 健全人格 / E4 法治+道德数字延伸 / E5 法治）贯穿全册；政治认同作为价值总纲。</li>
+<li><strong>去除旧四科包装</strong>：早期源素材（单元总览 32 / 名录 A 24 / 名录 B 15）原带"体育跑量隐喻（5 公里 / 半马 / 全马 / 配速）"与"劳动 / 信息技术"旧四科拼盘，本次<strong>全部去除</strong>，统一改写为道法视角——这是你早前确定的 E 框架口径。</li>
+<li><strong>合规红线</strong>：全文禁止使用真实客户录音 / 未脱敏客户信息作为教学素材；案例一律用 SME 编写的脱敏教学案例库、角色扮演 / 沙盘模拟、标准工作脚本。本文件全程遵守，与 A/B/C/D 同一合规标准。</li>
+</ol>
+<p><em>本文件为 E 科基准（分P 对齐版 · v3），与 A/B/C/D 科同框架。五大学科基准单元设计至此全部完成。</em></p></div></div><div id="tab-summary" class="tab-panel" style="display:none"><div class="doc-content"><div class="summary-meta">
+共 <b>128</b> 个 U 教学单元（A 27 · B 20 · C 27 · D 26 · E 28），覆盖 20 分册 / 18 二级知识点。数据源自更新后的汇总 Excel。可按下方「学科 + 分层 + 关键词」组合筛选查询。
+</div>
+<div class="apx-filter">
+  <label>学科：<select id="f-subject" onchange="filterAppendix()"><option value="all">全部学科</option><option value="A 客户需求洞察">A 客户需求洞察</option><option value="B 保险意义与功能">B 保险意义与功能</option><option value="C 产品与服务解决方案配置">C 产品与服务解决方案配置</option><option value="D 客户经营">D 客户经营</option><option value="E 通用素养（道德与法治）">E 通用素养（道德与法治）</option></select></label>
+  <label>分层：<select id="f-tier" onchange="filterAppendix()"><option value="all">全部层级</option><option value="P0">P0 年内新人</option><option value="P1-3">P1-3 转正期</option><option value="P4-6">P4-6 绩优期</option><option value="P7-9">P7-9 高绩优·行业标杆</option></select></label>
+  <label>关键词：<input id="f-keyword" type="text" placeholder="单元名称 / 知识点 / 核心技能…" oninput="filterAppendix()"></label>
+  <button onclick="resetAppendix()">重置</button>
+  <span class="apx-count" id="apx-count">当前显示 128 / 128 个单元</span>
+</div>
+<div class="table-scroll"><table><thead><tr>
+<th>学科</th>
+<th>分册</th>
+<th>单元序号</th>
+<th>单元名称</th>
+<th>知识点</th>
+<th>核心技能</th>
+</tr></thead><tbody>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U1</td>
+<td>人生有五种风险，每一种都有解法</td>
+<td>A1 中国人的底层基因</td>
+<td>能准确说出五大风险类型（意外/健康/收入/责任/长寿）的定义与典型触发场景</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U2</td>
+<td>中国人的"家族本位"：为什么先问"给谁保"</td>
+<td>A1 中国人的底层基因</td>
+<td>理解"家族本位"如何决定投保动机与决策方式，能用自己的话讲清中西差异</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U3</td>
+<td>客户嘴上说的，和心里想的</td>
+<td>A2 中国人的思维模式</td>
+<td>能区分"说出口的"与"没说但真正在意的"，掌握 2 个隐性需求判断信号</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U4</td>
+<td>"我再想想"背后真正的意思</td>
+<td>A2 中国人的思维模式</td>
+<td>能解读客户三种常见推脱话术（再想想/回去商量/不缺钱）背后的真实顾虑</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U5</td>
+<td>社会中坚：房贷车贷压身的中年人</td>
+<td>A3 人生不同阶段的困局与挑战（社会中坚/奋斗青年）</td>
+<td>能复述社会中坚人群的核心困局（收入单一/负债高/上有老下有小），建立共情</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U6</td>
+<td>奋斗青年：想拼又怕倒下的年轻人</td>
+<td>A3 人生不同阶段的困局与挑战（社会中坚/奋斗青年）</td>
+<td>能复述奋斗青年人群的核心困局（健康透支/收入不稳/家庭期望压力），建立共情</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U7</td>
+<td>脱敏案例演练：从"不要不要"到"跟我说说"</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式</td>
+<td>角色扮演中完成一次"接住拒绝→引导开口"的完整对话，用上基因+思维两套工具</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P0">
+<td>A 客户需求洞察</td>
+<td>A·P0 年内新人</td>
+<td>U8</td>
+<td>阶段一结业考：笔试 + 模拟面谈</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式<br>A3 人生不同阶段的困局与挑战（社会中坚/奋斗青年）</td>
+<td>笔试（五大风险+家族本位+隐性需求）+ 模拟面谈（抽签场景，双项通过者结业）</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U1</td>
+<td>面子与隐忧：客户的难言之隐怎么接住</td>
+<td>A1 中国人的底层基因</td>
+<td>能识别面子文化下的三种隐性需求（讳言负债/讳言收入/讳言健康），用不得罪人的方式接住</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U2</td>
+<td>四把探询的钥匙：从表面问题到深层担忧</td>
+<td>A2 中国人的思维模式</td>
+<td>掌握 4 种开放式探询技术（SPIN 改编版），能引导客户从"我没事"说到"其实我担心的是…"</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U3</td>
+<td>房贷压身的中年人：而立一族的需求图谱</td>
+<td>A3 人生不同阶段的困局与挑战（而立一族/都市白领）</td>
+<td>读懂而立一族的核心困局（子女教育/房贷/职场瓶颈），能匹配保障优先级</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U4</td>
+<td>新手爸妈的焦虑清单：都市白领的真实担忧</td>
+<td>A3 人生不同阶段的困局与挑战（而立一族/都市白领）</td>
+<td>读懂都市白领新手爸妈的核心困局（教育内卷/健康焦虑/职业不确定性），能做需求排序</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U5</td>
+<td>听懂弦外之音：情绪 / 回避 / 语气里藏着需求</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式</td>
+<td>掌握"情绪—回避—语气—用词"四步法，能在对话中实时标注弦外之音</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U6</td>
+<td>脱敏案例：一个拒绝三次最后成交的客户</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式<br>A3 人生不同阶段的困局与挑战（而立一族/都市白领）</td>
+<td>完整复盘一例多次拒绝→最终成交的全流程，识别每个转折点的洞察关键</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P1-3">
+<td>A 客户需求洞察</td>
+<td>A·P1-3 转正期</td>
+<td>U7</td>
+<td>阶段二实战考核：方案呈现 + 异议处理</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式<br>A3 人生不同阶段的困局与挑战（而立一族/都市白领）</td>
+<td>给定客户画像独立完成需求分析报告 + 方案讲解 + 3轮异议攻防</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U1</td>
+<td>人情账本：为什么中国客户"认人"胜过"认产品"</td>
+<td>A1 中国人的底层基因</td>
+<td>理解"关系本位"如何决定客户信任结构，能用关系经营建长期护城河</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U2</td>
+<td>高客沟通中的弦外之音</td>
+<td>A2 中国人的思维模式</td>
+<td>掌握高净值客户沟通中的"话中有话"解码能力（含资产隐私/家事禁忌/控制权敏感）</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U3</td>
+<td>夹心层的"孝顺账单"：临退天命</td>
+<td>A3 人生不同阶段的困局与挑战（临退天命/慈爱祖辈）</td>
+<td>读懂临退人群的财务焦虑（退休缺口/医疗准备/子女负担），能用"孝顺账单"框架引出规划话题</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U4</td>
+<td>慈爱祖辈：健康焦虑与医疗决策博弈</td>
+<td>A3 人生不同阶段的困局与挑战（临退天命/慈爱祖辈）</td>
+<td>读懂慈爱祖辈群体的健康恐惧（怕拖累子女/怕失去尊严/怕医疗费超支），能做医疗规划对话</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U5</td>
+<td>创富一代的"传"与"护"：家族本位决定传承决策</td>
+<td>A1 中国人的底层基因<br>A3 人生不同阶段的困局与挑战（临退天命/慈爱祖辈）</td>
+<td>理解创富一代"传（交班）与护（守财）"的家族本位逻辑，能开启传承话题而不冒犯</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P4-6">
+<td>A 客户需求洞察</td>
+<td>A·P4-6 绩优期</td>
+<td>U6</td>
+<td>阶段三：高客案例沙盘 —— 复杂家庭方案设计</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式<br>A3 人生不同阶段的困局与挑战（临退天命/慈爱祖辈）</td>
+<td>小组协作完成一例复杂家庭（多代际/多婚姻/跨境）的综合需求分析与方案设计</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U1</td>
+<td>家族财富顾问视角下的中国式传承</td>
+<td>A1 中国人的底层基因</td>
+<td>以"家族财富顾问"身份重新审视中国式传承（家族本位/孝道/控制权），能设计传承对话框架</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U2</td>
+<td>从卖保险的人到风险管理意见领袖</td>
+<td>A2 中国人的思维模式</td>
+<td>能撰写行业观察文章 / 设计 TED 风格演讲，将个人洞察升级为可传播的方法论</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U3</td>
+<td>创业新贵：资产保全与风险隔离</td>
+<td>A3 人生不同阶段的困局与挑战（创业新贵/创富一代/荣耀高堂）</td>
+<td>读懂创业新贵的核心焦虑（企业连带风险/公私不分/税务合规），能做风险隔离对话</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U4</td>
+<td>创富一代：代际冲突中的传承对话</td>
+<td>A3 人生不同阶段的困局与挑战（创业新贵/创富一代/荣耀高堂）</td>
+<td>掌握创富一代家庭的代际冲突类型与调解策略，能主持"家庭会议"式的传承沟通</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U5</td>
+<td>荣耀高堂：尊严养老与家族精神传承</td>
+<td>A3 人生不同阶段的困局与挑战（创业新贵/创富一代/荣耀高堂）</td>
+<td>读懂荣耀高堂群体超越金钱的需求（尊严/精神遗产/家族故事），能做"非金融"层面的深度连接</td>
+</tr>
+<tr data-subject="A 客户需求洞察" data-tier="P7-9">
+<td>A 客户需求洞察</td>
+<td>A·P7-9 高绩优·行业标杆</td>
+<td>U6</td>
+<td>阶段四终极考核：TED级案例路演 + 导师认证</td>
+<td>A1 中国人的底层基因<br>A2 中国人的思维模式<br>A3 人生不同阶段的困局与挑战（创业新贵/创富一代/荣耀高堂）</td>
+<td>设计并讲授一门"A科方法论课"（20min TED风格），通过导师委员会认证</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U1</td>
+<td>人生有五种风险，每一种都有解法</td>
+<td>B1 保险基本原则</td>
+<td>能准确说出五大风险类型（意外/健康/身故/长寿/财产）及对应的保障逻辑</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U2</td>
+<td>保险的三大基本原则：为什么要这样设计</td>
+<td>B1 保险基本原则</td>
+<td>能用大白话解释保险利益/损失补偿/近因三原则，回答客户"凭什么不赔"</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U3</td>
+<td>八条标准应答：客户最常问的"为什么"</td>
+<td>B1 保险基本原则</td>
+<td>掌握 8 个高频异议的标准应答（如"我有社保了""我还年轻"），现场能脱口而出</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U4</td>
+<td>三张主力保单：重疾/医疗/意外怎么选</td>
+<td>B2 寿险产品类型及功能（保障需求）</td>
+<td>能讲清重疾/医疗/意外三类保障型产品的功能边界与组合逻辑（保障需求认知）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U5</td>
+<td>保额怎么算？别再拍脑袋</td>
+<td>B2 寿险产品类型及功能（保障需求）</td>
+<td>能用"收入倍数法/负债覆盖法"两类测算工具算出一个家庭的保障缺口</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U6</td>
+<td>寿险产品货架全景：公司有哪些"武器"</td>
+<td>B3 寿险产品货架全景</td>
+<td>能说出公司产品体系的 4 大品类及其定位（保障/储蓄/养老/传承）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U7</td>
+<td>保费杠杆：同样的钱怎么花最值</td>
+<td>B3 寿险产品货架全景</td>
+<td>能对比同类产品的"保障杠杆率"，向客户说明性价比逻辑</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P0">
+<td>B 保险意义与功能</td>
+<td>B·P0 年内新人</td>
+<td>U8</td>
+<td>阶段一结业考：笔试 + 产品认知沙盘</td>
+<td>B1 保险基本原则<br>B2 寿险产品类型及功能（保障需求）<br>B3 寿险产品货架全景</td>
+<td>笔试（五大风险+三原则+货架全景）+ 沙盘（给定家庭画像选出 3 款产品并说明理由）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P1-3">
+<td>B 保险意义与功能</td>
+<td>B·P1-3 转正期</td>
+<td>U1</td>
+<td>储备型需求识别：从"存钱"到"确定性规划"</td>
+<td>B2 寿险产品类型及功能（储备需求）</td>
+<td>能识别客户"想攒钱"背后的真实意图（教育/婚嫁/安全感），对应到储备型产品（储备需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P1-3">
+<td>B 保险意义与功能</td>
+<td>B·P1-3 转正期</td>
+<td>U2</td>
+<td>教育金/婚嫁金规划：时间杠杆怎么用</td>
+<td>B2 寿险产品类型及功能（储备需求）</td>
+<td>能用"时间+复利"模型演示教育金/婚嫁金规划，讲清"越早越轻松"（储备需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P1-3">
+<td>B 保险意义与功能</td>
+<td>B·P1-3 转正期</td>
+<td>U3</td>
+<td>储蓄险 vs 银行理财：代理人的专业判断力</td>
+<td>B2 寿险产品类型及功能（储备需求）</td>
+<td>能客观对比储蓄险与银行理财的适用边界，不贬低竞品、不乱承诺（储备需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P1-3">
+<td>B 保险意义与功能</td>
+<td>B·P1-3 转正期</td>
+<td>U4</td>
+<td>阶段二实战：一张家庭资产检视表</td>
+<td>B1 保险基本原则<br>B2 寿险产品类型及功能（储备需求）<br>B3 寿险产品货架全景</td>
+<td>独立完成客户家庭资产结构分析，产出"保障+储备"双轨建议书</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P4-6">
+<td>B 保险意义与功能</td>
+<td>B·P4-6 绩优期</td>
+<td>U1</td>
+<td>养老需求深挖：长寿风险的解决方案</td>
+<td>B2 寿险产品类型及功能（养老/教育需求）</td>
+<td>能用"现金流缺口模型"讲清养老规划的必要性，匹配养老型产品（养老需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P4-6">
+<td>B 保险意义与功能</td>
+<td>B·P4-6 绩优期</td>
+<td>U2</td>
+<td>教育规划升级：不打折扣的"教育金防火墙"</td>
+<td>B2 寿险产品类型及功能（养老/教育需求）</td>
+<td>能设计"刚性支出防火墙"，确保教育金不被其他开支挪用（教育需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P4-6">
+<td>B 保险意义与功能</td>
+<td>B·P4-6 绩优期</td>
+<td>U3</td>
+<td>养老+教育组合设计：多目标平衡术</td>
+<td>B2 寿险产品类型及功能（养老/教育需求）</td>
+<td>能在一个家庭预算内同时规划养老与教育，做出优先级与节奏安排</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P4-6">
+<td>B 保险意义与功能</td>
+<td>B·P4-6 绩优期</td>
+<td>U4</td>
+<td>阶段三：跨产品组合设计沙盘</td>
+<td>B1 保险基本原则<br>B2 寿险产品类型及功能（养老/教育需求）<br>B3 寿险产品货架全景</td>
+<td>小组协作完成一例"上有老下有小"家庭的养老+教育组合方案路演</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P7-9">
+<td>B 保险意义与功能</td>
+<td>B·P7-9 高绩优·行业标杆</td>
+<td>U1</td>
+<td>传承需求洞察：高客"传与护"的保险解法</td>
+<td>B2 寿险产品类型及功能（传承需求）</td>
+<td>能识别高客传承痛点（控制权/代际冲突/税务），匹配寿险传承功能（传承需求）</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P7-9">
+<td>B 保险意义与功能</td>
+<td>B·P7-9 高绩优·行业标杆</td>
+<td>U2</td>
+<td>保险金信托：保险+信托的传承组合拳</td>
+<td>B2 寿险产品类型及功能（传承需求）</td>
+<td>能讲清保险金信托的运作逻辑与适用场景，协同信托专员设计方案</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P7-9">
+<td>B 保险意义与功能</td>
+<td>B·P7-9 高绩优·行业标杆</td>
+<td>U3</td>
+<td>跨境/多代际传承：复杂家庭的方案设计</td>
+<td>B2 寿险产品类型及功能（传承需求）</td>
+<td>能处理跨境资产、多婚姻、多代际家庭的复杂传承架构设计</td>
+</tr>
+<tr data-subject="B 保险意义与功能" data-tier="P7-9">
+<td>B 保险意义与功能</td>
+<td>B·P7-9 高绩优·行业标杆</td>
+<td>U4</td>
+<td>阶段四终极考核：家族传承方案路演 + 导师认证</td>
+<td>B1 保险基本原则<br>B2 寿险产品类型及功能（传承需求）<br>B3 寿险产品货架全景</td>
+<td>设计并讲授一门"B2 传承方法论课"（20min）+ 通过导师委员会认证</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U1</td>
+<td>平安的"健康中国"版图：医养实力一眼看懂</td>
+<td>C1 医健养老（体系解读/安有医/安有护）</td>
+<td>能说清平安健康/医疗/养老三大板块的定位与协同，用"实力背书"建立客户信任</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U2</td>
+<td>安有医 / 安有护：客户用得上的服务清单</td>
+<td>C1 医健养老（体系解读/安有医/安有护）</td>
+<td>能讲清安有医（线上医疗）/安有护（居家照护）的服务边界与适用场景</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U3</td>
+<td>综合金融是什么：一个客户的多重需求入口</td>
+<td>C2 综金全景（体系解读/财险）</td>
+<td>能说清"保险+银行+证券+信托"的综金逻辑，识别转介时机</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U4</td>
+<td>财险扫盲：车险/财产险怎么帮客户兜底</td>
+<td>C2 综金全景（体系解读/财险）</td>
+<td>能识别客户的财险需求并做基础转介（车/家/企业财产）</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U5</td>
+<td>"四个百万"标准方案：新人的第一套武器</td>
+<td>C3 产品与服务解决方案配置（四个百万/长储/养老守护（税优版））</td>
+<td>能套用"四个百万"模板（百万医疗/重疾/意外/定寿）完成基础保障方案</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U6</td>
+<td>长储与养老守护（税优版）：确定性规划入门</td>
+<td>C3 产品与服务解决方案配置（四个百万/长储/养老守护（税优版））</td>
+<td>能讲清长储产品逻辑与税优养老政策的客户价值</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U7</td>
+<td>画图说保险：30 秒让客户看见风险缺口</td>
+<td>C4 销售流程（画图说保险/方案呈现结构/促成概念）</td>
+<td>能在白板上画出"家庭风险地图"，让客户直观看见保障缺口</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P0">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P0 年内新人</td>
+<td>U8</td>
+<td>方案呈现结构 + 促成概念：新人的第一场讲解</td>
+<td>C4 销售流程（画图说保险/方案呈现结构/促成概念）</td>
+<td>能按"问题-方案-价值"三段式结构做 3 分钟方案讲解并自然引出促成</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U1</td>
+<td>DRG 来了：客户的医疗账单正在怎么变</td>
+<td>C1 医健养老（体系解读-DRG/医保/个税）</td>
+<td>能用大白话讲清 DRG 按病种付费逻辑，帮客户理解"为什么医保不够、商保要补"</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U2</td>
+<td>个税基础：代理人的"税务语言"入门</td>
+<td>C1 医健养老（体系解读-DRG/医保/个税）</td>
+<td>能讲清个税起征点/专项扣除/税优健康险政策，建立专业税务沟通力</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U3</td>
+<td>团险 / 银行 / 证券：综金转介三板斧</td>
+<td>C2 综金全景（团险/银行/证券）</td>
+<td>能识别团险/银行理财/证券客户的需求信号并做合规转介</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U4</td>
+<td>财富 2.0 计划：从单品到组合</td>
+<td>C3 产品与服务解决方案配置（财富2.0计划）</td>
+<td>能运用财富 2.0 框架做"保障+储蓄+养老"的组合方案设计</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U5</td>
+<td>方案讲解 + 促成动作：把方案讲成成交</td>
+<td>C4 销售流程（方案讲解/促成动作）</td>
+<td>能完整执行一次方案讲解（FAB 结构）并落地 3 个标准促成动作</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P1-3">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P1-3 转正期</td>
+<td>U6</td>
+<td>阶段二实战：脱敏客户案例综合演练</td>
+<td>C1 医健养老（体系解读-DRG/医保/个税）<br>C2 综金全景（团险/银行/证券）<br>C3 产品与服务解决方案配置（财富2.0计划）<br>C4 销售流程（方案讲解/促成动作）</td>
+<td>抽取真实脱敏案例，独立完成"医养认知+综金转介+方案呈现"全流程</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U1</td>
+<td>疾病预防与慢病管理：代理人的"健康顾问"话术</td>
+<td>C1 医健养老（体系解读/就医通/臻享家医/居家）</td>
+<td>能讲清疾病预防/慢病管理要点，用健康话题建立高客粘性</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U2</td>
+<td>养老三支柱 + 养老照护：养老通识一次讲清</td>
+<td>C1 医健养老（体系解读/就医通/臻享家医/居家）</td>
+<td>能讲清养老三支柱（社保/企业年金/个人养老金）与照护体系，引出养老规划</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U3</td>
+<td>就医通 / 臻享家医 / 居家：高端医疗服务怎么用</td>
+<td>C1 医健养老（体系解读/就医通/臻享家医/居家）</td>
+<td>能匹配客户医疗需求到对应服务（绿色通道/私家医生/居家照护）</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U4</td>
+<td>保险金信托：保险与信托的衔接点</td>
+<td>C2 综金全景（保险金信托）</td>
+<td>能讲清保险金信托运作逻辑与适用场景，协同信托专员设计方案</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U5</td>
+<td>旺旺成长 / 双金储备 / 养老守护升级：组合方案设计</td>
+<td>C3 产品与服务解决方案配置（旺旺成长/双金储备/养老守护（升级版）/少用多传养老/时间灵活退休）</td>
+<td>能运用 P4-6 阶段多款产品（旺旺成长/双金/养老守护升级/少用多传/时间灵活退休）做组合</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U6</td>
+<td>家庭结构图 + 识别购买信号：高客面谈技术</td>
+<td>C4 销售流程（家庭结构图/识别购买信号）</td>
+<td>能绘制复杂家庭结构图，实时识别购买信号并调整沟通策略</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P4-6">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P4-6 绩优期</td>
+<td>U7</td>
+<td>阶段三实战：高客医养综合方案沙盘</td>
+<td>C1 医健养老（体系解读/就医通/臻享家医/居家）<br>C2 综金全景（保险金信托）<br>C3 产品与服务解决方案配置（旺旺成长/双金储备/养老守护（升级版）/少用多传养老/时间灵活退休）<br>C4 销售流程（家庭结构图/识别购买信号）</td>
+<td>小组协作完成一例高客（有医养+传承需求）的综合方案路演</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U1</td>
+<td>御享国医 / 康养：顶端医疗资源的顾问式运用</td>
+<td>C1 医健养老（御享国医/康养/私董保健医/家办）</td>
+<td>能讲清御享国医（名老中医）/康养（高端养老社区）的价值，服务超高客</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U2</td>
+<td>私董保健医 / 家办：家族健康与财富的"双管家"</td>
+<td>C1 医健养老（御享国医/康养/私董保健医/家办）</td>
+<td>能理解私董保健医与家族办公室的协同逻辑，做家族级服务对接</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U3</td>
+<td>家族信托：超高客的传承架构核心</td>
+<td>C2 综金全景（家族信托）</td>
+<td>能讲清家族信托的架构逻辑与适用场景，主导或协同设计传承方案</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U4</td>
+<td>金额灵活养老 / 高保额传承计划：定制级方案</td>
+<td>C3 产品与服务解决方案配置（金额灵活养老/高保额传承计划）</td>
+<td>能设计高保额、灵活领取的养老/传承组合方案，匹配超高客复杂需求</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U5</td>
+<td>KYC 深度面谈：从信息收集到需求洞察</td>
+<td>C4 销售流程（KYC）</td>
+<td>能主持高客 KYC 深度面谈，从财务/家庭/价值观多维度洞察真实需求</td>
+</tr>
+<tr data-subject="C 产品与服务解决方案配置" data-tier="P7-9">
+<td>C 产品与服务解决方案配置</td>
+<td>C·P7-9 高绩优·行业标杆</td>
+<td>U6</td>
+<td>阶段四终极考核：超高客综合方案路演 + 导师认证</td>
+<td>C1 医健养老（御享国医/康养/私董保健医/家办）<br>C2 综金全景（家族信托）<br>C3 产品与服务解决方案配置（金额灵活养老/高保额传承计划）<br>C4 销售流程（KYC）</td>
+<td>设计并讲授一门"C 科方法论课"（20min）+ 通过导师委员会认证</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U1</td>
+<td>画出你的 100 人名单：缘故市场开拓</td>
+<td>D1 多渠道开拓新客（缘故/私域宣官）</td>
+<td>用"100 人名单法"建立初始客户池，并标注关系亲疏与开发优先级</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U2</td>
+<td>私域宣官启动：朋友圈与社群的"反应起始"</td>
+<td>D1 多渠道开拓新客（缘故/私域宣官）</td>
+<td>搭建个人私域阵地，输出首月内容日历（≥12 条）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U3</td>
+<td>首访破冰：让信任反应启动</td>
+<td>D1 多渠道开拓新客（缘故/私域宣官）</td>
+<td>完成一次标准首访面谈，导师评"信任是否启动"</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U4</td>
+<td>三节一生：用人生节点启动关系</td>
+<td>D2 客户服务深耕（三节一生）</td>
+<td>用生日 / 节日 / 客户人生节点设计 3 次有效触达</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U5</td>
+<td>日常关怀与情感账户</td>
+<td>D2 客户服务深耕（三节一生）</td>
+<td>建立每周关怀动作清单，记录"情感账户"余额变化</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U6</td>
+<td>建一张客户档案：反应监测表起点</td>
+<td>D3 客户分层经营（档案建立）</td>
+<td>建立基础客户档案（来源 / 画像 / 触点）至少 10 份</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P0">
+<td>D 客户经营</td>
+<td>D·P0 年内新人</td>
+<td>U7</td>
+<td>客户信息脱敏与合规管理</td>
+<td>D3 客户分层经营（档案建立）</td>
+<td>掌握个人信息脱敏规则，档案合规归档（零违规）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U1</td>
+<td>自然开口要转介绍：三种时机</td>
+<td>D1 多渠道开拓新客（转介绍/综金业务/私域获客）</td>
+<td>掌握 3 种转介绍开口方式，并完成 1 次真实（脱敏）实战</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U2</td>
+<td>综金业务获客：银行 / 证券转介</td>
+<td>D1 多渠道开拓新客（转介绍/综金业务/私域获客）</td>
+<td>识别综金需求客户，启动一次跨业务线转介流程</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U3</td>
+<td>私域获客深化：内容获客与社群裂变</td>
+<td>D1 多渠道开拓新客（转介绍/综金业务/私域获客）</td>
+<td>用专业内容吸引陌生客户主动添加，单月净增 ≥20 人</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U4</td>
+<td>保全服务：把理赔 / 变更做成信任</td>
+<td>D2 客户服务深耕（保全/运营服务）</td>
+<td>独立完成一次保全服务，并获客户正向反馈记录</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U5</td>
+<td>运营服务：高效响应建立专业感</td>
+<td>D2 客户服务深耕（保全/运营服务）</td>
+<td>建立服务响应 SOP，常规咨询 48 小时内闭环</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U6</td>
+<td>动态客户档案：谁的"反应"还在持续</td>
+<td>D3 客户分层经营（档案建立）</td>
+<td>用互动频率 + 反馈质量判断关系状态并更新档案</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P1-3">
+<td>D 客户经营</td>
+<td>D·P1-3 转正期</td>
+<td>U7</td>
+<td>客户经营周复盘 SOP（综合）</td>
+<td>D1 多渠道开拓新客（转介绍/综金业务/私域获客）<br>D2 客户服务深耕（保全/运营服务）<br>D3 客户分层经营（档案建立）</td>
+<td>建立个人每周客户经营复盘清单并连续执行 4 周</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U1</td>
+<td>建影响力中心：关键人脉节点</td>
+<td>D1 多渠道开拓新客（影响力中心/个人IP打造）</td>
+<td>识别并深度经营 3 位关键影响力中心，形成转介绍源</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U2</td>
+<td>个人 IP 打造：专业内容输出</td>
+<td>D1 多渠道开拓新客（影响力中心/个人IP打造）</td>
+<td>建立个人专业内容输出节奏（周更 ≥1 / 月更 ≥4）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U3</td>
+<td>差异化服务：关键事件当催化剂</td>
+<td>D2 客户服务深耕（差异化服务）</td>
+<td>识别关键事件（婚育 / 置业 / 疾病），设计催化剂策略（雪中送炭，非利用）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U4</td>
+<td>客户活动策划与运营</td>
+<td>D2 客户服务深耕（差异化服务）</td>
+<td>独立策划并执行一场中型客户活动（≥20 人）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U5</td>
+<td>客户价值评估：ABC 分级</td>
+<td>D3 客户分层经营（价值评估）</td>
+<td>用三维矩阵给客户做 ABC 分级，差异化调控资源</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U6</td>
+<td>资源倾斜策略与经营节奏</td>
+<td>D3 客户分层经营（价值评估）</td>
+<td>基于分级制定差异化资源投入计划与季度节奏</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P4-6">
+<td>D 客户经营</td>
+<td>D·P4-6 绩优期</td>
+<td>U7</td>
+<td>高客经营案例拆解（综合 · 脱敏）</td>
+<td>D1 多渠道开拓新客（影响力中心/个人IP打造）<br>D2 客户服务深耕（差异化服务）<br>D3 客户分层经营（价值评估）</td>
+<td>拆解 1 个高客经营标杆案例，提炼可复制打法</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P7-9">
+<td>D 客户经营</td>
+<td>D·P7-9 行业标杆</td>
+<td>U1</td>
+<td>跨行业获客：异业联盟与圈层</td>
+<td>D1 多渠道开拓新客（跨行业获客/个人品牌打造）</td>
+<td>建立跨行业获客联盟，形成稳定新客来源渠道</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P7-9">
+<td>D 客户经营</td>
+<td>D·P7-9 行业标杆</td>
+<td>U2</td>
+<td>个人品牌引力：让新客主动找上门</td>
+<td>D1 多渠道开拓新客（跨行业获客/个人品牌打造）</td>
+<td>打造个人品牌，实现被动获客（月均转介绍 ≥5）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P7-9">
+<td>D 客户经营</td>
+<td>D·P7-9 行业标杆</td>
+<td>U3</td>
+<td>个性化服务：从主动提纯到好评可见</td>
+<td>D2 客户服务深耕（个性化服务）</td>
+<td>让客户满意以可见方式呈现（好评 / 见证 / 故事）</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P7-9">
+<td>D 客户经营</td>
+<td>D·P7-9 行业标杆</td>
+<td>U4</td>
+<td>客户圈层运营与私享活动</td>
+<td>D2 客户服务深耕（个性化服务）</td>
+<td>运营高端客户圈层，策划并执行私享活动</td>
+</tr>
+<tr data-subject="D 客户经营" data-tier="P7-9">
+<td>D 客户经营</td>
+<td>D·P7-9 行业标杆</td>
+<td>U5</td>
+<td>客户生态网络年度运营规划（综合）</td>
+<td>D1 多渠道开拓新客（跨行业获客/个人品牌打造）<br>D2 客户服务深耕（个性化服务）<br>D3 客户分层经营</td>
+<td>规划本人"客户生态网络"年度运营节奏与里程碑</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U1</td>
+<td>这份工作对客户负什么责 + 转正目标</td>
+<td>E1 目标管理（转正/达钻）</td>
+<td>说清"顾问"责任内涵，明确转正目标与考核标准</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U2</td>
+<td>达钻节奏：把大目标拆成跳一跳够得着</td>
+<td>E1 目标管理（转正/达钻）</td>
+<td>用 SMART 把转正 / 达钻目标拆成周可执行动作</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U3</td>
+<td>每天 3 件事 + 每天 30 分钟学习</td>
+<td>E2 标准化展业习惯（基本要求）</td>
+<td>掌握"每日 3 件事"工作法 + 建立学习习惯与标准笔记法</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U4</td>
+<td>找到干这行的"为什么" + 被拒绝是常态</td>
+<td>E3 长期主义与狼性自驱（职业认证）</td>
+<td>用"个人使命三问"找内驱，建立"拒绝 = 筛选"心态</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U5</td>
+<td>用对工具：企微标签合规 + AI 话术入门</td>
+<td>E4 AI赋能销售（文案话术）</td>
+<td>会用企微做客户标签（合规），用 AI 优化基础话术</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U6</td>
+<td>合规第一课：这 5 条红线碰不得</td>
+<td>E5 合规经营与消费者保护（销售红线）</td>
+<td>准确说出 5 条核心合规红线及后果——守住底线才能长久</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P0">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P0 年内新人</td>
+<td>U7</td>
+<td>新人 90 天启动地图（综合）</td>
+<td>E1 目标管理（转正/达钻）<br>E2 标准化展业习惯（基本要求）<br>E3 长期主义与狼性自驱（职业认证）<br>E4 AI赋能销售（文案话术）<br>E5 合规经营与消费者保护（销售红线）</td>
+<td>建立个人 90 天成长地图，串起 E1–E5 入门动作</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U1</td>
+<td>周 / 月目标闭环：把责任拆成动作</td>
+<td>E1 目标管理（持续达钻）</td>
+<td>用 SMART 把业绩责任拆成周 / 月可执行动作并复盘</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U2</td>
+<td>目标复盘与动态调整</td>
+<td>E1 目标管理（持续达钻）</td>
+<td>建立周复盘机制，根据数据动态调整目标路径</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U3</td>
+<td>黄金时间 + 碎片时间 + 自律执行力</td>
+<td>E2 标准化展业习惯（核心习惯固化）</td>
+<td>识别个人黄金时段做高价值动作，用"承诺公开 + 最小启动"把计划变动作</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U4</td>
+<td>情绪与压力管理：让勤奋可持续</td>
+<td>E3 长期主义与狼性自驱（抗压能力）</td>
+<td>建立个人压力识别与调节清单，避免 burnout</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U5</td>
+<td>AI 辅助展业：话术优化与方案生成，守好边界</td>
+<td>E4 AI赋能销售（销售增效）</td>
+<td>用 AI 优化话术 / 生成方案草稿，但核验数据合规、不替客户做决定</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U6</td>
+<td>合规从红线到日常：把规矩变成肌肉记忆</td>
+<td>E5 合规经营与消费者保护（销售规范）</td>
+<td>把 5 条红线落到每日动作清单，做到"不假思索也对"</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P1-3">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P1-3 转正期</td>
+<td>U7</td>
+<td>转正后第一个达钻周期实战（综合）</td>
+<td>E1 目标管理（持续达钻）<br>E2 标准化展业习惯（核心习惯固化）<br>E3 长期主义与狼性自驱（抗压能力）<br>E4 AI赋能销售（销售增效）<br>E5 合规经营与消费者保护（销售规范）</td>
+<td>完成一个完整达钻周期，产出个人达钻复盘报告</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U1</td>
+<td>带新人带小组：目标共识 + 过程追踪 + 个体激励</td>
+<td>E1 目标管理（高绩优）</td>
+<td>用"共识目标→追踪过程→因人激励"带团队，责任从个人扩到集体</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U2</td>
+<td>高绩优目标体系：从个人到团队</td>
+<td>E1 目标管理（高绩优）</td>
+<td>建立团队目标拆解与追踪体系</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U3</td>
+<td>知识管理体系：需要时找得到</td>
+<td>E2 标准化展业习惯（建立工作体系）</td>
+<td>建个人知识库（收集→分类→调用），专业可信赖</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U4</td>
+<td>内在激励：高客沟通 + 教是最好的学 + 多重压力</td>
+<td>E3 长期主义与狼性自驱（内在激励）</td>
+<td>平等专业沟通 + "讲—示—练—评"4 步带教 + 责任矩阵排序</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U5</td>
+<td>AI 辅助客户分析：在合规边界内用智能增效</td>
+<td>E4 AI赋能销售（财富规划辅助）</td>
+<td>用 AI 做客户需求初筛 / 信息整理，但敏感数据脱敏、结论人工复核</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U6</td>
+<td>复杂场景专业判断：做正确的事</td>
+<td>E5 合规经营与消费者保护（合规冲突化解）</td>
+<td>在多利益方博弈中做合规且利他的决策（如多子女争保额）</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P4-6">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P4-6 绩优期</td>
+<td>U7</td>
+<td>绩优期个人品牌与口碑经营（综合）</td>
+<td>E1 目标管理（高绩优）<br>E2 标准化展业习惯（建立工作体系）<br>E3 长期主义与狼性自驱（内在激励）<br>E4 AI赋能销售（财富规划辅助）<br>E5 合规经营与消费者保护（合规冲突化解）</td>
+<td>建立个人专业口碑运营动作清单</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U1</td>
+<td>经验萃取与课程开发：把聪明变成系统</td>
+<td>E1 目标管理（行业标杆）</td>
+<td>把个人方法论开发成标准课程，让责任可传承</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U2</td>
+<td>标杆目标与行业影响力</td>
+<td>E1 目标管理（行业标杆）</td>
+<td>设定行业标杆目标，建立个人行业影响力计划</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U3</td>
+<td>持续聪明的学习系统 + 带教习惯传承</td>
+<td>E2 标准化展业习惯（习惯传承）</td>
+<td>建"主题式 + 输出式 + 社群式"终身学习系统，专业不老化</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U4</td>
+<td>行业影响力与保险公益：大爱的社会表达</td>
+<td>E3 长期主义与狼性自驱（长期主义定力）</td>
+<td>用专业参与公益 / 科普，让"向善"从个人走向社会</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U5</td>
+<td>智能向善：用专业内容建立 AI 工作标准</td>
+<td>E4 AI赋能销售（财富专业内容）</td>
+<td>评测选型 AI 工具，带领团队建立 AI 工作标准</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U6</td>
+<td>客户关系交接 + 必然成功收口</td>
+<td>E5 合规经营与消费者保护（建立长期品牌）</td>
+<td>设计客户交接方案确保权益不落空，串起 E1–E5 理解"走正道"为何必然成功</td>
+</tr>
+<tr data-subject="E 通用素养（道德与法治）" data-tier="P7-9">
+<td>E 通用素养（道德与法治）</td>
+<td>E·P7-9 行业标杆</td>
+<td>U7</td>
+<td>长期主义承诺书：我的价值宣言（综合）</td>
+<td>E1 目标管理（行业标杆）<br>E2 标准化展业习惯（习惯传承）<br>E3 长期主义与狼性自驱（长期主义定力）<br>E4 AI赋能销售（财富专业内容）<br>E5 合规经营与消费者保护（建立长期品牌）</td>
+<td>写一份面向团队 / 客户的个人长期主义价值宣言</td>
+</tr>
+</tbody></table></div></div></div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">↑ 返回顶部</button>
+<script>
+function switchTab(btn, key) {
+  document.querySelectorAll(".tab-bar button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
+  document.getElementById("tab-" + key).style.display = "block";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+window.addEventListener("scroll", function () {
+  var btn = document.getElementById("backToTop");
+  if (window.scrollY > 300) { btn.style.display = "block"; }
+  else { btn.style.display = "none"; }
+});
+function filterAppendix() {
+  var s = document.getElementById('f-subject').value;
+  var t = document.getElementById('f-tier').value;
+  var k = document.getElementById('f-keyword').value.trim().toLowerCase();
+  var rows = document.querySelectorAll('#tab-summary tbody tr');
+  var n = 0;
+  rows.forEach(function(tr) {
+    var okS = (s === 'all') || (tr.getAttribute('data-subject') === s);
+    var okT = (t === 'all') || (tr.getAttribute('data-tier') === t);
+    var okK = true;
+    if (k) { okK = tr.textContent.toLowerCase().indexOf(k) !== -1; }
+    var show = okS && okT && okK;
+    tr.style.display = show ? '' : 'none';
+    if (show) n++;
+  });
+  document.getElementById('apx-count').textContent = '当前显示 ' + n + ' / ' + rows.length + ' 个单元';
+}
+function resetAppendix() {
+  document.getElementById('f-subject').value = 'all';
+  document.getElementById('f-tier').value = 'all';
+  document.getElementById('f-keyword').value = '';
+  filterAppendix();
+}
+</script>
+</body>
+</html>
